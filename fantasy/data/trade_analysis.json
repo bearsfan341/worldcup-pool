@@ -48,6 +48,7 @@
      "manager": "Jarett Coy",
      "received": [
       {
+       "pid": "4259545",
        "player": "D'Andre Swift",
        "pos": "RB",
        "starter_pts": 91.1,
@@ -62,6 +63,7 @@
        "benched": false
       },
       {
+       "pid": "4685472",
        "player": "Tetairoa McMillan",
        "pos": "WR",
        "starter_pts": 74.7,
@@ -75,6 +77,9 @@
        "still_rostered": true,
        "benched": false
       }
+     ],
+     "given": [
+      "4242335"
      ],
      "realized": 59.8,
      "future": 49.7,
@@ -92,6 +97,7 @@
      "manager": "Dakota Bender",
      "received": [
       {
+       "pid": "4242335",
        "player": "Jonathan Taylor",
        "pos": "RB",
        "starter_pts": 54.1,
@@ -105,6 +111,10 @@
        "still_rostered": false,
        "benched": false
       }
+     ],
+     "given": [
+      "4685472",
+      "4259545"
      ],
      "realized": 8.9,
      "future": 0.0,
@@ -134,6 +144,7 @@
      "manager": "Johnny Marcks",
      "received": [
       {
+       "pid": "4430737",
        "player": "Kyren Williams",
        "pos": "RB",
        "starter_pts": 149.6,
@@ -148,6 +159,7 @@
        "benched": false
       },
       {
+       "pid": "16737",
        "player": "Mike Evans",
        "pos": "WR",
        "starter_pts": 92.5,
@@ -161,6 +173,9 @@
        "still_rostered": true,
        "benched": false
       }
+     ],
+     "given": [
+      "4262921"
      ],
      "realized": 99.9,
      "future": 21.5,
@@ -178,6 +193,7 @@
      "manager": "Jarett Coy",
      "received": [
       {
+       "pid": "4262921",
        "player": "Justin Jefferson",
        "pos": "WR",
        "starter_pts": 101.0,
@@ -191,6 +207,10 @@
        "still_rostered": false,
        "benched": false
       }
+     ],
+     "given": [
+      "4430737",
+      "16737"
      ],
      "realized": 20.0,
      "future": 16.4,
@@ -220,6 +240,7 @@
      "manager": "Dakota Bender",
      "received": [
       {
+       "pid": "4702555",
        "player": "Jonah Coleman",
        "pos": "RB",
        "starter_pts": 50.1,
@@ -234,6 +255,7 @@
        "benched": false
       },
       {
+       "pid": "4711533",
        "player": "Ollie Gordon II",
        "pos": "RB",
        "starter_pts": 42.5,
@@ -247,6 +269,10 @@
        "still_rostered": true,
        "benched": false
       }
+     ],
+     "given": [
+      "4686468",
+      "4242335"
      ],
      "realized": 47.3,
      "future": 24.3,
@@ -264,6 +290,7 @@
      "manager": "Corey Ploss",
      "received": [
       {
+       "pid": "4242335",
        "player": "Jonathan Taylor",
        "pos": "RB",
        "starter_pts": 19.0,
@@ -278,6 +305,7 @@
        "benched": false
       },
       {
+       "pid": "4686468",
        "player": "Seth McGowan",
        "pos": "RB",
        "starter_pts": 0,
@@ -291,6 +319,10 @@
        "still_rostered": true,
        "benched": true
       }
+     ],
+     "given": [
+      "4702555",
+      "4711533"
      ],
      "realized": 0.9,
      "future": 0.0,
@@ -320,6 +352,7 @@
      "manager": "Corey Ploss",
      "received": [
       {
+       "pid": "4047365",
        "player": "Josh Jacobs",
        "pos": "RB",
        "starter_pts": 43.8,
@@ -334,6 +367,7 @@
        "benched": false
       },
       {
+       "pid": "4711533",
        "player": "Ollie Gordon II",
        "pos": "RB",
        "starter_pts": 74.1,
@@ -348,6 +382,7 @@
        "benched": false
       },
       {
+       "pid": "4360310",
        "player": "Trevor Lawrence",
        "pos": "QB",
        "starter_pts": 88.9,
@@ -361,6 +396,9 @@
        "still_rostered": false,
        "benched": false
       }
+     ],
+     "given": [
+      "4569173"
      ],
      "realized": 42.1,
      "future": 40.8,
@@ -378,6 +416,7 @@
      "manager": "Jarett Coy",
      "received": [
       {
+       "pid": "4569173",
        "player": "Rhamondre Stevenson",
        "pos": "RB",
        "starter_pts": 54.4,
@@ -391,6 +430,11 @@
        "still_rostered": false,
        "benched": false
       }
+     ],
+     "given": [
+      "4360310",
+      "4047365",
+      "4711533"
      ],
      "realized": 9.2,
      "future": 11.5,
@@ -420,6 +464,7 @@
      "manager": "Tyler Scarlett",
      "received": [
       {
+       "pid": "3117251",
        "player": "Christian McCaffrey",
        "pos": "RB",
        "starter_pts": 155.0,
@@ -433,6 +478,10 @@
        "still_rostered": true,
        "benched": false
       }
+     ],
+     "given": [
+      "4890973",
+      "4595348"
      ],
      "realized": 100.7,
      "future": 50.6,
@@ -450,6 +499,7 @@
      "manager": "Corey Ploss",
      "received": [
       {
+       "pid": "4595348",
        "player": "Malik Nabers",
        "pos": "WR",
        "starter_pts": 93.5,
@@ -464,6 +514,7 @@
        "benched": false
       },
       {
+       "pid": "4890973",
        "player": "Ashton Jeanty",
        "pos": "RB",
        "starter_pts": 96.4,
@@ -477,6 +528,9 @@
        "still_rostered": false,
        "benched": false
       }
+     ],
+     "given": [
+      "3117251"
      ],
      "realized": 74.8,
      "future": 29.2,
@@ -506,6 +560,7 @@
      "manager": "Dakota Bender",
      "received": [
       {
+       "pid": "4723086",
        "player": "Colston Loveland",
        "pos": "TE",
        "starter_pts": 74.6,
@@ -519,6 +574,9 @@
        "still_rostered": true,
        "benched": true
       }
+     ],
+     "given": [
+      "4832800"
      ],
      "realized": 12.9,
      "future": 0.0,
@@ -536,6 +594,7 @@
      "manager": "Johnny Marcks",
      "received": [
       {
+       "pid": "4832800",
        "player": "Denzel Boston",
        "pos": "WR",
        "starter_pts": 49.9,
@@ -549,6 +608,9 @@
        "still_rostered": true,
        "benched": false
       }
+     ],
+     "given": [
+      "4723086"
      ],
      "realized": -21.0,
      "future": 2.5,
@@ -578,6 +640,7 @@
      "manager": "Johnny Marcks",
      "received": [
       {
+       "pid": "15847",
        "player": "Travis Kelce",
        "pos": "TE",
        "starter_pts": 36.5,
@@ -591,6 +654,9 @@
        "still_rostered": true,
        "benched": false
       }
+     ],
+     "given": [
+      "4612826"
      ],
      "realized": 18.9,
      "future": 5.1,
@@ -608,6 +674,7 @@
      "manager": "Derek Booker",
      "received": [
       {
+       "pid": "4612826",
        "player": "Ladd McConkey",
        "pos": "WR",
        "starter_pts": 5.8,
@@ -621,6 +688,9 @@
        "still_rostered": true,
        "benched": false
       }
+     ],
+     "given": [
+      "15847"
      ],
      "realized": -4.3,
      "future": 4.3,
@@ -650,6 +720,7 @@
      "manager": "Corey Ploss",
      "received": [
       {
+       "pid": "4426354",
        "player": "George Pickens",
        "pos": "WR",
        "starter_pts": 35.5,
@@ -664,6 +735,7 @@
        "benched": false
       },
       {
+       "pid": "4431431",
        "player": "Corey Kiner",
        "pos": "RB",
        "starter_pts": 0,
@@ -677,6 +749,9 @@
        "still_rostered": false,
        "benched": false
       }
+     ],
+     "given": [
+      "4428331"
      ],
      "realized": 15.2,
      "future": 11.1,
@@ -694,6 +769,7 @@
      "manager": "Dakota Bender",
      "received": [
       {
+       "pid": "4428331",
        "player": "Rashee Rice",
        "pos": "WR",
        "starter_pts": 24.5,
@@ -707,6 +783,10 @@
        "still_rostered": false,
        "benched": false
       }
+     ],
+     "given": [
+      "4431431",
+      "4426354"
      ],
      "realized": 4.2,
      "future": 0.0,
@@ -726,7 +806,7 @@
    "two_team": true
   },
   {
-   "trade_id": "2026-11-25-12",
+   "trade_id": "2026-11-25-13",
    "week": 12,
    "date_epoch_ms": "",
    "weeks_elapsed": 1,
@@ -736,6 +816,7 @@
      "manager": "Corey Ploss",
      "received": [
       {
+       "pid": "4702555",
        "player": "Jonah Coleman",
        "pos": "RB",
        "starter_pts": 15.2,
@@ -749,6 +830,10 @@
        "still_rostered": true,
        "benched": false
       }
+     ],
+     "given": [
+      "4239993",
+      "4832955"
      ],
      "realized": 6.1,
      "future": 33.0,
@@ -766,6 +851,7 @@
      "manager": "Dakota Bender",
      "received": [
       {
+       "pid": "4832955",
        "player": "Emmett Johnson",
        "pos": "RB",
        "starter_pts": 19.6,
@@ -780,6 +866,7 @@
        "benched": true
       },
       {
+       "pid": "4239993",
        "player": "Tee Higgins",
        "pos": "WR",
        "starter_pts": 0,
@@ -793,6 +880,9 @@
        "still_rostered": true,
        "benched": false
       }
+     ],
+     "given": [
+      "4702555"
      ],
      "realized": 10.6,
      "future": 7.1,
@@ -822,6 +912,7 @@
      "manager": "Kyle Torpey",
      "received": [
       {
+       "pid": "4361370",
        "player": "Chris Olave",
        "pos": "WR",
        "starter_pts": 0,
@@ -835,6 +926,10 @@
        "still_rostered": true,
        "benched": false
       }
+     ],
+     "given": [
+      "4569618",
+      "4567750"
      ],
      "realized": 0.0,
      "future": 23.6,
@@ -852,6 +947,7 @@
      "manager": "Derek Booker",
      "received": [
       {
+       "pid": "4567750",
        "player": "Emeka Egbuka",
        "pos": "WR",
        "starter_pts": 0,
@@ -866,6 +962,7 @@
        "benched": false
       },
       {
+       "pid": "4569618",
        "player": "Garrett Wilson",
        "pos": "WR",
        "starter_pts": 0,
@@ -879,6 +976,9 @@
        "still_rostered": true,
        "benched": true
       }
+     ],
+     "given": [
+      "4361370"
      ],
      "realized": 0.0,
      "future": 4.8,
@@ -908,6 +1008,7 @@
      "manager": "Dakota Bender",
      "received": [
       {
+       "pid": "4259545",
        "player": "D'Andre Swift",
        "pos": "RB",
        "starter_pts": 131.4,
@@ -922,6 +1023,7 @@
        "benched": false
       },
       {
+       "pid": "4262921",
        "player": "Justin Jefferson",
        "pos": "WR",
        "starter_pts": 95.8,
@@ -936,6 +1038,7 @@
        "benched": false
       },
       {
+       "pid": "4685512",
        "player": "Jadarian Price",
        "pos": "RB",
        "starter_pts": 0,
@@ -949,6 +1052,11 @@
        "still_rostered": false,
        "benched": false
       }
+     ],
+     "given": [
+      "4047365",
+      "4242335",
+      "4685278"
      ],
      "realized": 92.9,
      "future": 28.5,
@@ -966,6 +1074,7 @@
      "manager": "Jarett Coy",
      "received": [
       {
+       "pid": "4047365",
        "player": "Josh Jacobs",
        "pos": "RB",
        "starter_pts": 43.8,
@@ -980,6 +1089,7 @@
        "benched": false
       },
       {
+       "pid": "4685278",
        "player": "Luther Burden III",
        "pos": "WR",
        "starter_pts": 100.2,
@@ -994,6 +1104,7 @@
        "benched": false
       },
       {
+       "pid": "4242335",
        "player": "Jonathan Taylor",
        "pos": "RB",
        "starter_pts": 86.4,
@@ -1007,6 +1118,11 @@
        "still_rostered": true,
        "benched": true
       }
+     ],
+     "given": [
+      "4685512",
+      "4259545",
+      "4262921"
      ],
      "realized": 69.0,
      "future": 34.5,
@@ -1036,6 +1152,7 @@
      "manager": "Derek Booker",
      "received": [
       {
+       "pid": "3929630",
        "player": "Saquon Barkley",
        "pos": "RB",
        "starter_pts": 0.7,
@@ -1049,6 +1166,11 @@
        "still_rostered": true,
        "benched": false
       }
+     ],
+     "given": [
+      "4597500",
+      "5081432",
+      "4426348"
      ],
      "realized": -8.4,
      "future": 9.3,
@@ -1066,6 +1188,7 @@
      "manager": "Dakota Bender",
      "received": [
       {
+       "pid": "4426348",
        "player": "Jayden Daniels",
        "pos": "QB",
        "starter_pts": 44.9,
@@ -1080,6 +1203,7 @@
        "benched": false
       },
       {
+       "pid": "5081432",
        "player": "Antonio Williams",
        "pos": "WR",
        "starter_pts": 7.2,
@@ -1094,6 +1218,7 @@
        "benched": false
       },
       {
+       "pid": "4597500",
        "player": "Adonai Mitchell",
        "pos": "WR",
        "starter_pts": 13.9,
@@ -1107,6 +1232,9 @@
        "still_rostered": false,
        "benched": false
       }
+     ],
+     "given": [
+      "3929630"
      ],
      "realized": -14.3,
      "future": 7.4,
@@ -1126,7 +1254,7 @@
    "two_team": true
   },
   {
-   "trade_id": "2026-11-25-13",
+   "trade_id": "2026-11-25-12",
    "week": 12,
    "date_epoch_ms": "",
    "weeks_elapsed": 1,
@@ -1136,6 +1264,7 @@
      "manager": "Corey Ploss",
      "received": [
       {
+       "pid": "4832955",
        "player": "Emmett Johnson",
        "pos": "RB",
        "starter_pts": 19.6,
@@ -1149,6 +1278,10 @@
        "still_rostered": false,
        "benched": false
       }
+     ],
+     "given": [
+      "4242335",
+      "4890973"
      ],
      "realized": 10.6,
      "future": 0.0,
@@ -1166,6 +1299,7 @@
      "manager": "Jarett Coy",
      "received": [
       {
+       "pid": "4890973",
        "player": "Ashton Jeanty",
        "pos": "RB",
        "starter_pts": 13.8,
@@ -1180,6 +1314,7 @@
        "benched": false
       },
       {
+       "pid": "4242335",
        "player": "Jonathan Taylor",
        "pos": "RB",
        "starter_pts": 0,
@@ -1193,6 +1328,9 @@
        "still_rostered": true,
        "benched": true
       }
+     ],
+     "given": [
+      "4832955"
      ],
      "realized": 4.8,
      "future": 0.0,
@@ -1222,6 +1360,7 @@
      "manager": "Dakota Bender",
      "received": [
       {
+       "pid": "3915416",
        "player": "DJ Moore",
        "pos": "WR",
        "starter_pts": 0,
@@ -1235,6 +1374,9 @@
        "still_rostered": true,
        "benched": false
       }
+     ],
+     "given": [
+      "4428331"
      ],
      "realized": 0.0,
      "future": 5.7,
@@ -1252,6 +1394,7 @@
      "manager": "Corey Ploss",
      "received": [
       {
+       "pid": "4428331",
        "player": "Rashee Rice",
        "pos": "WR",
        "starter_pts": 0,
@@ -1265,6 +1408,9 @@
        "still_rostered": true,
        "benched": true
       }
+     ],
+     "given": [
+      "3915416"
      ],
      "realized": 0.0,
      "future": 0.0,
@@ -1294,6 +1440,7 @@
      "manager": "Jarett Coy",
      "received": [
       {
+       "pid": "4248528",
        "player": "Christian Watson",
        "pos": "WR",
        "starter_pts": 0,
@@ -1307,6 +1454,11 @@
        "still_rostered": true,
        "benched": false
       }
+     ],
+     "given": [
+      "4890973",
+      "4569173",
+      "4685278"
      ],
      "realized": 0.0,
      "future": 18.4,
@@ -1324,6 +1476,7 @@
      "manager": "Angelo Hernandez",
      "received": [
       {
+       "pid": "4569173",
        "player": "Rhamondre Stevenson",
        "pos": "RB",
        "starter_pts": 0,
@@ -1338,6 +1491,7 @@
        "benched": false
       },
       {
+       "pid": "4685278",
        "player": "Luther Burden III",
        "pos": "WR",
        "starter_pts": 0,
@@ -1352,6 +1506,7 @@
        "benched": false
       },
       {
+       "pid": "4890973",
        "player": "Ashton Jeanty",
        "pos": "RB",
        "starter_pts": 0,
@@ -1365,6 +1520,9 @@
        "still_rostered": true,
        "benched": true
       }
+     ],
+     "given": [
+      "4248528"
      ],
      "realized": 0.0,
      "future": 16.1,
@@ -1394,6 +1552,7 @@
      "manager": "Angelo Hernandez",
      "received": [
       {
+       "pid": "4429059",
        "player": "Woody Marks",
        "pos": "RB",
        "starter_pts": 7.5,
@@ -1408,6 +1567,7 @@
        "benched": false
       },
       {
+       "pid": "4597500",
        "player": "Adonai Mitchell",
        "pos": "WR",
        "starter_pts": 13.9,
@@ -1421,6 +1581,9 @@
        "still_rostered": false,
        "benched": false
       }
+     ],
+     "given": [
+      "4427095"
      ],
      "realized": -7.9,
      "future": 0.0,
@@ -1438,6 +1601,7 @@
      "manager": "Dakota Bender",
      "received": [
       {
+       "pid": "4427095",
        "player": "DeMario Douglas",
        "pos": "WR",
        "starter_pts": 1.4,
@@ -1451,6 +1615,10 @@
        "still_rostered": false,
        "benched": false
       }
+     ],
+     "given": [
+      "4597500",
+      "4429059"
      ],
      "realized": -8.7,
      "future": 0.0,
@@ -1566,6 +1734,164 @@
    "future": 130.5,
    "rank": 8,
    "grade": "D"
+  }
+ ],
+ "chains": [
+  {
+   "manager": "Jarett Coy",
+   "trades": 6,
+   "weeks": [
+    3,
+    5,
+    6,
+    7,
+    12,
+    13
+   ],
+   "net": -68.2,
+   "started_with": [
+    "Kyren Williams",
+    "Mike Evans",
+    "Jadarian Price",
+    "D'Andre Swift",
+    "Trevor Lawrence",
+    "Ollie Gordon II",
+    "Emmett Johnson"
+   ],
+   "ended_with": [
+    "D'Andre Swift",
+    "Tetairoa McMillan",
+    "Jonathan Taylor",
+    "Christian Watson"
+   ],
+   "passed_through": [
+    "Justin Jefferson",
+    "Josh Jacobs",
+    "Jonathan Taylor",
+    "Ashton Jeanty",
+    "Rhamondre Stevenson",
+    "Luther Burden III"
+   ]
+  },
+  {
+   "manager": "Dakota Bender",
+   "trades": 4,
+   "weeks": [
+    5,
+    7,
+    10,
+    12
+   ],
+   "net": -33.2,
+   "started_with": [
+    "Josh Jacobs",
+    "Jonathan Taylor",
+    "Luther Burden III",
+    "Tetairoa McMillan",
+    "Seth McGowan"
+   ],
+   "ended_with": [
+    "Justin Jefferson",
+    "Jadarian Price",
+    "Ollie Gordon II",
+    "Emmett Johnson",
+    "Tee Higgins"
+   ],
+   "passed_through": [
+    "D'Andre Swift",
+    "Jonathan Taylor",
+    "Jonah Coleman"
+   ]
+  },
+  {
+   "manager": "Corey Ploss",
+   "trades": 5,
+   "weeks": [
+    6,
+    6,
+    10,
+    12,
+    12
+   ],
+   "net": -28.5,
+   "started_with": [
+    "Christian McCaffrey",
+    "Rhamondre Stevenson",
+    "Jonah Coleman",
+    "Tee Higgins"
+   ],
+   "ended_with": [
+    "Malik Nabers",
+    "Josh Jacobs",
+    "Trevor Lawrence",
+    "Seth McGowan",
+    "Jonah Coleman"
+   ],
+   "passed_through": [
+    "Ollie Gordon II",
+    "Jonathan Taylor",
+    "Ashton Jeanty",
+    "Emmett Johnson"
+   ]
+  },
+  {
+   "manager": "Dakota Bender",
+   "trades": 2,
+   "weeks": [
+    10,
+    13
+   ],
+   "net": -16.4,
+   "started_with": [
+    "Corey Kiner",
+    "George Pickens"
+   ],
+   "ended_with": [
+    "DJ Moore"
+   ],
+   "passed_through": [
+    "Rashee Rice"
+   ]
+  },
+  {
+   "manager": "Corey Ploss",
+   "trades": 2,
+   "weeks": [
+    10,
+    13
+   ],
+   "net": 16.4,
+   "started_with": [
+    "Rashee Rice",
+    "DJ Moore"
+   ],
+   "ended_with": [
+    "George Pickens",
+    "Corey Kiner",
+    "Rashee Rice"
+   ],
+   "passed_through": []
+  },
+  {
+   "manager": "Dakota Bender",
+   "trades": 2,
+   "weeks": [
+    10,
+    10
+   ],
+   "net": -8.6,
+   "started_with": [
+    "Saquon Barkley",
+    "Woody Marks"
+   ],
+   "ended_with": [
+    "Jayden Daniels",
+    "Antonio Williams",
+    "DeMario Douglas"
+   ],
+   "passed_through": [
+    "Adonai Mitchell"
+   ]
   }
  ]
 }

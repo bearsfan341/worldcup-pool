@@ -232,7 +232,7 @@ def main():
                     proj_vor = proj_rest - bp * len(horizon_reg)
 
                 received.append({
-                    "player": name, "pos": pos,
+                    "pid": pid, "player": name, "pos": pos,
                     "starter_pts": round(starter_pts, 1),
                     "raw_pts": round(raw_pts, 1),
                     "weeks_held": weeks_held, "weeks_started": weeks_started,
@@ -247,9 +247,11 @@ def main():
                 future += proj_vor
 
             received.sort(key=lambda p: -(p["starter_vor"] + p["proj_vor"]))
+            given = [str(r["player_id"]) for r in rows
+                     if int(r["from_team_id"]) == team_id]
             sides.append({
                 "team_id": team_id, "manager": mgr,
-                "received": received,
+                "received": received, "given": given,
                 "realized": round(realized, 1),
                 "future": round(future, 1),
                 "realized_raw": round(sum(p["starter_pts"] for p in received), 1),
@@ -313,6 +315,74 @@ def main():
         t["rank"] = i
         t["grade"] = grade((t["total_net"] - tmu) / tsd)
 
+    # ---- trade chains -------------------------------------------------- #
+    # A manager's trades belong to the same chain when a player picked up in
+    # one is spent in another. The chain's value is the sum of its trades'
+    # nets, which telescopes down to what the original assets eventually
+    # became: everything acquired and then flipped on cancels itself out.
+    chains = []
+    by_mgr = collections.defaultdict(list)
+    for ti, tr in enumerate(trades):
+        for s in tr["sides"]:
+            by_mgr[s["manager"]].append((ti, tr, s))
+
+    for manager, entries in by_mgr.items():
+        parent = {ti: ti for ti, _, _ in entries}
+
+        def find(x):
+            while parent[x] != x:
+                parent[x] = parent[parent[x]]
+                x = parent[x]
+            return x
+
+        def union(a, b):
+            ra, rb = find(a), find(b)
+            if ra != rb:
+                parent[rb] = ra
+
+        for ti, tr_i, s_i in entries:
+            got = {p["pid"] for p in s_i["received"]}
+            for tj, tr_j, s_j in entries:
+                if ti != tj and got & set(s_j["given"]):
+                    union(ti, tj)
+
+        groups = collections.defaultdict(list)
+        for ti, tr, s in entries:
+            groups[find(ti)].append((tr, s))
+
+        for members in groups.values():
+            if len(members) < 2:
+                continue                      # a lone trade is not a chain
+            # Walk the chain in order. A multiset difference gets this wrong
+            # whenever a player is traded away and later re-acquired: he
+            # cancels himself out and vanishes from the chain's end state.
+            members.sort(key=lambda m: (m[0]["week"], m[0]["trade_id"]))
+            info, held, seed, flipped = {}, [], [], []
+            for tr, s in members:
+                for p in s["received"]:
+                    info[p["pid"]] = p
+                for pid in s["given"]:
+                    if pid in held:
+                        held.remove(pid)
+                        flipped.append(pid)   # acquired here, spent later
+                    else:
+                        seed.append(pid)      # came from the draft or waivers
+                for p in s["received"]:
+                    if p["pid"] not in held:
+                        held.append(p["pid"])
+            final = held
+            chains.append({
+                "manager": manager,
+                "trades": len(members),
+                "weeks": [m[0]["week"] for m in members],
+                "net": round(sum(m[1]["net"] for m in members), 1),
+                "started_with": [player_name(pid)[0] for pid in seed],
+                "ended_with": [info[pid]["player"] for pid in final if pid in info],
+                "passed_through": [info[pid]["player"] for pid in flipped
+                                   if pid in info],
+            })
+    chains.sort(key=lambda c: -abs(c["net"]))
+
     out = {
         "meta": {
             "season": 2026,
@@ -333,6 +403,7 @@ def main():
         },
         "trades": trades,
         "traders": traders,
+        "chains": chains,
     }
     path = os.path.join(DATA, "trade_analysis.json")
     json.dump(out, open(path, "w"), indent=1)
@@ -343,6 +414,10 @@ def main():
     for t in trades:
         s = " vs ".join(f"{x['manager']} {x['net']:+.0f} ({x['grade']})" for x in t["sides"])
         print(f"  wk{t['week']:>2}  {s}")
+    print("  chains:")
+    for c in chains:
+        print(f"   {c['manager']:<17} wks{c['weeks']} {c['net']:>+7}  "
+              f"{', '.join(c['started_with'])}  ->  {', '.join(c['ended_with'])}")
     print("  traders:")
     for t in traders:
         print(f"   {t['rank']:>2}. {t['manager']:<18} {t['total_net']:+8.1f} "
