@@ -1,0 +1,160 @@
+{
+ "season": 2026,
+ "current_week": 13,
+ "graded_through_week": 12,
+ "reg_season_weeks": 14,
+ "playoff_teams": 8,
+ "trade_deadline_epoch": 1796230800000,
+ "pruned_trade_ids": [
+  "11a2b1fe-ada6-4e07-9008-392fbd48b42e",
+  "e0ee59b0-8dee-44fe-8c6a-62155b243a16",
+  "444ef0b4-70e3-4bbb-9b52-63aea9c467f0",
+  "01f12b94-201f-4434-8458-9f84dd37e40f",
+  "1faa94f7-1d8e-43df-b0a5-5d511e80f3cc",
+  "2bcdb8bd-8eb3-45f5-824a-98d96f85c31e",
+  "f797475b-a732-4c2f-9eac-41cedc2dde80",
+  "22c86455-0634-4001-bc43-c0653fc20175",
+  "eae5dc3b-3e32-4f61-a5e7-2d93b4c83ce6",
+  "f7077459-558a-42ba-bcfd-c39d4715dbd5",
+  "e798f609-b2e6-4dae-9949-03a48f3cf2f1",
+  "5ccabac5-bb39-4ee0-8113-8063fce1e477",
+  "3cd5ed13-94c6-423f-8cfb-07efa42965a4",
+  "e60e4a42-5fa9-40f2-bad9-91d3f216ffaf",
+  "d1870f08-6150-42c0-85ee-a658eedb8b8b",
+  "d031abd3-8022-4e8b-85d5-d2058f2be8fd"
+ ],
+ "standings": [
+  {
+   "team_id": 1,
+   "manager": "Derek Booker",
+   "team_name": "King of The Wolves 211",
+   "wins": 10,
+   "losses": 2,
+   "ties": 0,
+   "points_for": 1443.72,
+   "points_against": 1272.28,
+   "standing": 1
+  },
+  {
+   "team_id": 5,
+   "manager": "Jarett Coy",
+   "team_name": "Jahmyrican Pie",
+   "wins": 7,
+   "losses": 5,
+   "ties": 0,
+   "points_for": 1586.24,
+   "points_against": 1475.7,
+   "standing": 2
+  },
+  {
+   "team_id": 2,
+   "manager": "Tyler Scarlett",
+   "team_name": "Naughty by Nabers",
+   "wins": 7,
+   "losses": 5,
+   "ties": 0,
+   "points_for": 1580.84,
+   "points_against": 1441.42,
+   "standing": 3
+  },
+  {
+   "team_id": 7,
+   "manager": "Corey Ploss",
+   "team_name": "I suck at Fantasy Football",
+   "wins": 7,
+   "losses": 5,
+   "ties": 0,
+   "points_for": 1470.84,
+   "points_against": 1494.52,
+   "standing": 4
+  },
+  {
+   "team_id": 11,
+   "manager": "Pj Lannon",
+   "team_name": "Chase\u2019n Deez Nutz",
+   "wins": 7,
+   "losses": 5,
+   "ties": 0,
+   "points_for": 1463.74,
+   "points_against": 1361.02,
+   "standing": 5
+  },
+  {
+   "team_id": 10,
+   "manager": "Dustin Gamble",
+   "team_name": "Dishes Nothin",
+   "wins": 6,
+   "losses": 6,
+   "ties": 0,
+   "points_for": 1387.62,
+   "points_against": 1306.86,
+   "standing": 6
+  },
+  {
+   "team_id": 13,
+   "manager": "Andrew Campbell",
+   "team_name": "Naked Keg Stand",
+   "wins": 6,
+   "losses": 6,
+   "ties": 0,
+   "points_for": 1376.72,
+   "points_against": 1331.8,
+   "standing": 7
+  },
+  {
+   "team_id": 8,
+   "manager": "Kyle Torpey",
+   "team_name": "Bye Week",
+   "wins": 6,
+   "losses": 6,
+   "ties": 0,
+   "points_for": 1251.12,
+   "points_against": 1409.28,
+   "standing": 8
+  },
+  {
+   "team_id": 12,
+   "manager": "Angelo Hernandez",
+   "team_name": "Waddle Amon Ra Dawg",
+   "wins": 5,
+   "losses": 7,
+   "ties": 0,
+   "points_for": 1492.7,
+   "points_against": 1360.26,
+   "standing": 9
+  },
+  {
+   "team_id": 3,
+   "manager": "Alex Topham",
+   "team_name": "Pukachu",
+   "wins": 4,
+   "losses": 8,
+   "ties": 0,
+   "points_for": 1299.2,
+   "points_against": 1377.96,
+   "standing": 10
+  },
+  {
+   "team_id": 6,
+   "manager": "Dakota Bender",
+   "team_name": "Dakota's Team",
+   "wins": 4,
+   "losses": 8,
+   "ties": 0,
+   "points_for": 1276.28,
+   "points_against": 1475.04,
+   "standing": 11
+  },
+  {
+   "team_id": 4,
+   "manager": "Johnny Marcks",
+   "team_name": "Cream of Sum Monangai",
+   "wins": 3,
+   "losses": 9,
+   "ties": 0,
+   "points_for": 1145.4,
+   "points_against": 1468.28,
+   "standing": 12
+  }
+ ]
+}

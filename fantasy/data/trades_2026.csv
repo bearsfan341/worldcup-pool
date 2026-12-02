@@ -1,0 +1,24 @@
+trade_id,date_epoch_ms,scoring_period,from_team_id,from_manager,to_team_id,to_manager,player_id
+468a474c-6804-4d2f-aaa3-a2c23b60c1d7,1796138827500,13,5,Jarett Coy,12,Angelo Hernandez,4890973
+468a474c-6804-4d2f-aaa3-a2c23b60c1d7,1796138827500,13,5,Jarett Coy,12,Angelo Hernandez,4569173
+468a474c-6804-4d2f-aaa3-a2c23b60c1d7,1796138827500,13,5,Jarett Coy,12,Angelo Hernandez,4685278
+468a474c-6804-4d2f-aaa3-a2c23b60c1d7,1796138827500,13,12,Angelo Hernandez,5,Jarett Coy,4248528
+9b60cc7e-0fed-4111-a54c-ba7068bdd3fb,1790448358402,3,4,Johnny Marcks,5,Jarett Coy,4262921
+9b60cc7e-0fed-4111-a54c-ba7068bdd3fb,1790448358402,3,5,Jarett Coy,4,Johnny Marcks,16737
+9b60cc7e-0fed-4111-a54c-ba7068bdd3fb,1790448358402,3,5,Jarett Coy,4,Johnny Marcks,4430737
+4eaf8f41-2d97-48bf-bb1a-78599ee50b35,1791459932904,5,6,Dakota Bender,5,Jarett Coy,4047365
+4eaf8f41-2d97-48bf-bb1a-78599ee50b35,1791459932904,5,6,Dakota Bender,5,Jarett Coy,4242335
+4eaf8f41-2d97-48bf-bb1a-78599ee50b35,1791459932904,5,6,Dakota Bender,5,Jarett Coy,4685278
+4eaf8f41-2d97-48bf-bb1a-78599ee50b35,1791459932904,5,5,Jarett Coy,6,Dakota Bender,4685512
+4eaf8f41-2d97-48bf-bb1a-78599ee50b35,1791459932904,5,5,Jarett Coy,6,Dakota Bender,4259545
+4eaf8f41-2d97-48bf-bb1a-78599ee50b35,1791459932904,5,5,Jarett Coy,6,Dakota Bender,4262921
+22d01a32-ca80-457c-b345-00e9dec8b3a2,1791901458225,6,5,Jarett Coy,7,Corey Ploss,4360310
+22d01a32-ca80-457c-b345-00e9dec8b3a2,1791901458225,6,5,Jarett Coy,7,Corey Ploss,4047365
+22d01a32-ca80-457c-b345-00e9dec8b3a2,1791901458225,6,5,Jarett Coy,7,Corey Ploss,4711533
+22d01a32-ca80-457c-b345-00e9dec8b3a2,1791901458225,6,7,Corey Ploss,5,Jarett Coy,4569173
+1ec91474-7ce6-4666-be67-2a70deac7dcc,1792713342455,7,5,Jarett Coy,6,Dakota Bender,4242335
+1ec91474-7ce6-4666-be67-2a70deac7dcc,1792713342455,7,6,Dakota Bender,5,Jarett Coy,4685472
+1ec91474-7ce6-4666-be67-2a70deac7dcc,1792713342455,7,6,Dakota Bender,5,Jarett Coy,4259545
+478ddc7f-bc2d-43b2-a738-849bdcd61d1c,1795632255863,12,7,Corey Ploss,5,Jarett Coy,4242335
+478ddc7f-bc2d-43b2-a738-849bdcd61d1c,1795632255863,12,7,Corey Ploss,5,Jarett Coy,4890973
+478ddc7f-bc2d-43b2-a738-849bdcd61d1c,1795632255863,12,5,Jarett Coy,7,Corey Ploss,4832955
