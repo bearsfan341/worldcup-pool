@@ -1,0 +1,1571 @@
+{
+ "meta": {
+  "season": 2026,
+  "graded_through_week": 12,
+  "current_week": 13,
+  "reg_season_weeks": 14,
+  "playoff_teams": 8,
+  "replacement_ppg": {
+   "QB": 16.65,
+   "RB": 9.05,
+   "WR": 10.13,
+   "TE": 8.81,
+   "K": 9.27,
+   "D/ST": 6.27
+  },
+  "remaining_reg_weeks": [
+   13,
+   14
+  ],
+  "playoff_weeks": [
+   15,
+   16,
+   17
+  ],
+  "trades_found": 16,
+  "source_counts": {
+   "espn_api": 3,
+   "league_email": 47,
+   "reconstructed": 2
+  },
+  "managers_who_traded": 8,
+  "no_trade_managers": [
+   "Alex Topham",
+   "Andrew Campbell",
+   "Dustin Gamble",
+   "Pj Lannon"
+  ]
+ },
+ "trades": [
+  {
+   "trade_id": "2026-10-22-06",
+   "week": 7,
+   "date_epoch_ms": "",
+   "weeks_elapsed": 6,
+   "sides": [
+    {
+     "team_id": 5,
+     "manager": "Jarett Coy",
+     "received": [
+      {
+       "player": "D'Andre Swift",
+       "pos": "RB",
+       "starter_pts": 91.1,
+       "raw_pts": 91.1,
+       "weeks_held": 6,
+       "weeks_started": 5,
+       "proj_rest": 77.1,
+       "starter_vor": 45.8,
+       "proj_vor": 31.9,
+       "replacement_ppg": 9.05,
+       "still_rostered": true,
+       "benched": false
+      },
+      {
+       "player": "Tetairoa McMillan",
+       "pos": "WR",
+       "starter_pts": 74.7,
+       "raw_pts": 74.7,
+       "weeks_held": 6,
+       "weeks_started": 6,
+       "proj_rest": 68.5,
+       "starter_vor": 13.9,
+       "proj_vor": 17.8,
+       "replacement_ppg": 10.13,
+       "still_rostered": true,
+       "benched": false
+      }
+     ],
+     "realized": 59.8,
+     "future": 49.7,
+     "realized_raw": 165.8,
+     "future_raw": 145.6,
+     "haul": 109.5,
+     "in_playoff_field": true,
+     "net": 100.6,
+     "z": 2.26,
+     "grade": "A",
+     "net_per_week": 16.8
+    },
+    {
+     "team_id": 6,
+     "manager": "Dakota Bender",
+     "received": [
+      {
+       "player": "Jonathan Taylor",
+       "pos": "RB",
+       "starter_pts": 54.1,
+       "raw_pts": 87.0,
+       "weeks_held": 3,
+       "weeks_started": 5,
+       "proj_rest": 16.4,
+       "starter_vor": 8.9,
+       "proj_vor": 0.0,
+       "replacement_ppg": 9.05,
+       "still_rostered": false,
+       "benched": false
+      }
+     ],
+     "realized": 8.9,
+     "future": 0.0,
+     "realized_raw": 54.1,
+     "future_raw": 16.4,
+     "haul": 8.9,
+     "in_playoff_field": false,
+     "net": -100.6,
+     "z": -2.26,
+     "grade": "D",
+     "net_per_week": -16.8
+    }
+   ],
+   "margin": 201.2,
+   "winner": "Jarett Coy",
+   "loser": "Dakota Bender",
+   "two_team": true
+  },
+  {
+   "trade_id": "2026-09-26-01",
+   "week": 3,
+   "date_epoch_ms": "",
+   "weeks_elapsed": 10,
+   "sides": [
+    {
+     "team_id": 4,
+     "manager": "Johnny Marcks",
+     "received": [
+      {
+       "player": "Kyren Williams",
+       "pos": "RB",
+       "starter_pts": 149.6,
+       "raw_pts": 149.6,
+       "weeks_held": 10,
+       "weeks_started": 9,
+       "proj_rest": 31.0,
+       "starter_vor": 68.1,
+       "proj_vor": 12.9,
+       "replacement_ppg": 9.05,
+       "still_rostered": true,
+       "benched": false
+      },
+      {
+       "player": "Mike Evans",
+       "pos": "WR",
+       "starter_pts": 92.5,
+       "raw_pts": 92.5,
+       "weeks_held": 10,
+       "weeks_started": 6,
+       "proj_rest": 28.8,
+       "starter_vor": 31.7,
+       "proj_vor": 8.5,
+       "replacement_ppg": 10.13,
+       "still_rostered": true,
+       "benched": false
+      }
+     ],
+     "realized": 99.9,
+     "future": 21.5,
+     "realized_raw": 242.1,
+     "future_raw": 59.8,
+     "haul": 121.3,
+     "in_playoff_field": false,
+     "net": 84.9,
+     "z": 1.9,
+     "grade": "A",
+     "net_per_week": 8.5
+    },
+    {
+     "team_id": 5,
+     "manager": "Jarett Coy",
+     "received": [
+      {
+       "player": "Justin Jefferson",
+       "pos": "WR",
+       "starter_pts": 101.0,
+       "raw_pts": 101.0,
+       "weeks_held": 2,
+       "weeks_started": 8,
+       "proj_rest": 36.7,
+       "starter_vor": 20.0,
+       "proj_vor": 16.4,
+       "replacement_ppg": 10.13,
+       "still_rostered": false,
+       "benched": false
+      }
+     ],
+     "realized": 20.0,
+     "future": 16.4,
+     "realized_raw": 101.0,
+     "future_raw": 36.7,
+     "haul": 36.4,
+     "in_playoff_field": true,
+     "net": -84.9,
+     "z": -1.9,
+     "grade": "D",
+     "net_per_week": -8.5
+    }
+   ],
+   "margin": 169.8,
+   "winner": "Johnny Marcks",
+   "loser": "Jarett Coy",
+   "two_team": true
+  },
+  {
+   "trade_id": "2026-11-11-08",
+   "week": 10,
+   "date_epoch_ms": "",
+   "weeks_elapsed": 3,
+   "sides": [
+    {
+     "team_id": 6,
+     "manager": "Dakota Bender",
+     "received": [
+      {
+       "player": "Jonah Coleman",
+       "pos": "RB",
+       "starter_pts": 50.1,
+       "raw_pts": 50.1,
+       "weeks_held": 2,
+       "weeks_started": 2,
+       "proj_rest": 31.4,
+       "starter_vor": 32.0,
+       "proj_vor": 13.3,
+       "replacement_ppg": 9.05,
+       "still_rostered": false,
+       "benched": false
+      },
+      {
+       "player": "Ollie Gordon II",
+       "pos": "RB",
+       "starter_pts": 42.5,
+       "raw_pts": 42.5,
+       "weeks_held": 3,
+       "weeks_started": 3,
+       "proj_rest": 29.1,
+       "starter_vor": 15.3,
+       "proj_vor": 11.0,
+       "replacement_ppg": 9.05,
+       "still_rostered": true,
+       "benched": false
+      }
+     ],
+     "realized": 47.3,
+     "future": 24.3,
+     "realized_raw": 92.6,
+     "future_raw": 60.5,
+     "haul": 71.7,
+     "in_playoff_field": false,
+     "net": 70.8,
+     "z": 1.59,
+     "grade": "A",
+     "net_per_week": 23.6
+    },
+    {
+     "team_id": 7,
+     "manager": "Corey Ploss",
+     "received": [
+      {
+       "player": "Jonathan Taylor",
+       "pos": "RB",
+       "starter_pts": 19.0,
+       "raw_pts": 51.9,
+       "weeks_held": 2,
+       "weeks_started": 2,
+       "proj_rest": 66.4,
+       "starter_vor": 0.9,
+       "proj_vor": 0.0,
+       "replacement_ppg": 9.05,
+       "still_rostered": false,
+       "benched": false
+      },
+      {
+       "player": "Seth McGowan",
+       "pos": "RB",
+       "starter_pts": 0,
+       "raw_pts": 15.5,
+       "weeks_held": 3,
+       "weeks_started": 0,
+       "proj_rest": 9.3,
+       "starter_vor": 0.0,
+       "proj_vor": 0.0,
+       "replacement_ppg": 9.05,
+       "still_rostered": true,
+       "benched": true
+      }
+     ],
+     "realized": 0.9,
+     "future": 0.0,
+     "realized_raw": 19.0,
+     "future_raw": 75.7,
+     "haul": 0.9,
+     "in_playoff_field": true,
+     "net": -70.8,
+     "z": -1.59,
+     "grade": "D",
+     "net_per_week": -23.6
+    }
+   ],
+   "margin": 141.6,
+   "winner": "Dakota Bender",
+   "loser": "Corey Ploss",
+   "two_team": true
+  },
+  {
+   "trade_id": "2026-10-13-05",
+   "week": 6,
+   "date_epoch_ms": "",
+   "weeks_elapsed": 7,
+   "sides": [
+    {
+     "team_id": 7,
+     "manager": "Corey Ploss",
+     "received": [
+      {
+       "player": "Josh Jacobs",
+       "pos": "RB",
+       "starter_pts": 43.8,
+       "raw_pts": 43.8,
+       "weeks_held": 7,
+       "weeks_started": 3,
+       "proj_rest": 75.1,
+       "starter_vor": 16.6,
+       "proj_vor": 29.9,
+       "replacement_ppg": 9.05,
+       "still_rostered": true,
+       "benched": false
+      },
+      {
+       "player": "Ollie Gordon II",
+       "pos": "RB",
+       "starter_pts": 74.1,
+       "raw_pts": 74.1,
+       "weeks_held": 4,
+       "weeks_started": 6,
+       "proj_rest": 29.1,
+       "starter_vor": 19.8,
+       "proj_vor": 11.0,
+       "replacement_ppg": 9.05,
+       "still_rostered": false,
+       "benched": false
+      },
+      {
+       "player": "Trevor Lawrence",
+       "pos": "QB",
+       "starter_pts": 88.9,
+       "raw_pts": 116.3,
+       "weeks_held": 0,
+       "weeks_started": 5,
+       "proj_rest": 94.1,
+       "starter_vor": 5.7,
+       "proj_vor": 0.0,
+       "replacement_ppg": 16.65,
+       "still_rostered": false,
+       "benched": false
+      }
+     ],
+     "realized": 42.1,
+     "future": 40.8,
+     "realized_raw": 206.8,
+     "future_raw": 198.3,
+     "haul": 83.0,
+     "in_playoff_field": true,
+     "net": 62.3,
+     "z": 1.4,
+     "grade": "A",
+     "net_per_week": 8.9
+    },
+    {
+     "team_id": 5,
+     "manager": "Jarett Coy",
+     "received": [
+      {
+       "player": "Rhamondre Stevenson",
+       "pos": "RB",
+       "starter_pts": 54.4,
+       "raw_pts": 96.4,
+       "weeks_held": 7,
+       "weeks_started": 5,
+       "proj_rest": 29.6,
+       "starter_vor": 9.2,
+       "proj_vor": 11.5,
+       "replacement_ppg": 9.05,
+       "still_rostered": false,
+       "benched": false
+      }
+     ],
+     "realized": 9.2,
+     "future": 11.5,
+     "realized_raw": 54.4,
+     "future_raw": 29.6,
+     "haul": 20.7,
+     "in_playoff_field": true,
+     "net": -62.3,
+     "z": -1.4,
+     "grade": "D",
+     "net_per_week": -8.9
+    }
+   ],
+   "margin": 124.6,
+   "winner": "Corey Ploss",
+   "loser": "Jarett Coy",
+   "two_team": true
+  },
+  {
+   "trade_id": "2026-10-13-04",
+   "week": 6,
+   "date_epoch_ms": "",
+   "weeks_elapsed": 7,
+   "sides": [
+    {
+     "team_id": 2,
+     "manager": "Tyler Scarlett",
+     "received": [
+      {
+       "player": "Christian McCaffrey",
+       "pos": "RB",
+       "starter_pts": 155.0,
+       "raw_pts": 155.0,
+       "weeks_held": 7,
+       "weeks_started": 6,
+       "proj_rest": 95.8,
+       "starter_vor": 100.7,
+       "proj_vor": 50.6,
+       "replacement_ppg": 9.05,
+       "still_rostered": true,
+       "benched": false
+      }
+     ],
+     "realized": 100.7,
+     "future": 50.6,
+     "realized_raw": 155.0,
+     "future_raw": 95.8,
+     "haul": 151.3,
+     "in_playoff_field": true,
+     "net": 47.3,
+     "z": 1.06,
+     "grade": "A-",
+     "net_per_week": 6.8
+    },
+    {
+     "team_id": 7,
+     "manager": "Corey Ploss",
+     "received": [
+      {
+       "player": "Malik Nabers",
+       "pos": "WR",
+       "starter_pts": 93.5,
+       "raw_pts": 93.5,
+       "weeks_held": 7,
+       "weeks_started": 6,
+       "proj_rest": 79.9,
+       "starter_vor": 32.7,
+       "proj_vor": 29.2,
+       "replacement_ppg": 10.13,
+       "still_rostered": true,
+       "benched": false
+      },
+      {
+       "player": "Ashton Jeanty",
+       "pos": "RB",
+       "starter_pts": 96.4,
+       "raw_pts": 106.8,
+       "weeks_held": 6,
+       "weeks_started": 6,
+       "proj_rest": 67.7,
+       "starter_vor": 42.1,
+       "proj_vor": 0.0,
+       "replacement_ppg": 9.05,
+       "still_rostered": false,
+       "benched": false
+      }
+     ],
+     "realized": 74.8,
+     "future": 29.2,
+     "realized_raw": 189.9,
+     "future_raw": 147.6,
+     "haul": 104.0,
+     "in_playoff_field": true,
+     "net": -47.3,
+     "z": -1.06,
+     "grade": "C",
+     "net_per_week": -6.8
+    }
+   ],
+   "margin": 94.6,
+   "winner": "Tyler Scarlett",
+   "loser": "Corey Ploss",
+   "two_team": true
+  },
+  {
+   "trade_id": "2026-10-09-03",
+   "week": 5,
+   "date_epoch_ms": "",
+   "weeks_elapsed": 8,
+   "sides": [
+    {
+     "team_id": 6,
+     "manager": "Dakota Bender",
+     "received": [
+      {
+       "player": "Colston Loveland",
+       "pos": "TE",
+       "starter_pts": 74.6,
+       "raw_pts": 74.6,
+       "weeks_held": 8,
+       "weeks_started": 7,
+       "proj_rest": 0,
+       "starter_vor": 12.9,
+       "proj_vor": 0.0,
+       "replacement_ppg": 8.81,
+       "still_rostered": true,
+       "benched": true
+      }
+     ],
+     "realized": 12.9,
+     "future": 0.0,
+     "realized_raw": 74.6,
+     "future_raw": 0,
+     "haul": 12.9,
+     "in_playoff_field": false,
+     "net": 31.4,
+     "z": 0.7,
+     "grade": "A-",
+     "net_per_week": 3.9
+    },
+    {
+     "team_id": 4,
+     "manager": "Johnny Marcks",
+     "received": [
+      {
+       "player": "Denzel Boston",
+       "pos": "WR",
+       "starter_pts": 49.9,
+       "raw_pts": 49.9,
+       "weeks_held": 8,
+       "weeks_started": 7,
+       "proj_rest": 22.8,
+       "starter_vor": -21.0,
+       "proj_vor": 2.5,
+       "replacement_ppg": 10.13,
+       "still_rostered": true,
+       "benched": false
+      }
+     ],
+     "realized": -21.0,
+     "future": 2.5,
+     "realized_raw": 49.9,
+     "future_raw": 22.8,
+     "haul": -18.5,
+     "in_playoff_field": false,
+     "net": -31.4,
+     "z": -0.7,
+     "grade": "C+",
+     "net_per_week": -3.9
+    }
+   ],
+   "margin": 62.8,
+   "winner": "Dakota Bender",
+   "loser": "Johnny Marcks",
+   "two_team": true
+  },
+  {
+   "trade_id": "2026-11-22-11",
+   "week": 11,
+   "date_epoch_ms": "",
+   "weeks_elapsed": 2,
+   "sides": [
+    {
+     "team_id": 4,
+     "manager": "Johnny Marcks",
+     "received": [
+      {
+       "player": "Travis Kelce",
+       "pos": "TE",
+       "starter_pts": 36.5,
+       "raw_pts": 36.5,
+       "weeks_held": 2,
+       "weeks_started": 2,
+       "proj_rest": 22.7,
+       "starter_vor": 18.9,
+       "proj_vor": 5.1,
+       "replacement_ppg": 8.81,
+       "still_rostered": true,
+       "benched": false
+      }
+     ],
+     "realized": 18.9,
+     "future": 5.1,
+     "realized_raw": 36.5,
+     "future_raw": 22.7,
+     "haul": 24.0,
+     "in_playoff_field": false,
+     "net": 24.0,
+     "z": 0.54,
+     "grade": "B+",
+     "net_per_week": 12.0
+    },
+    {
+     "team_id": 1,
+     "manager": "Derek Booker",
+     "received": [
+      {
+       "player": "Ladd McConkey",
+       "pos": "WR",
+       "starter_pts": 5.8,
+       "raw_pts": 26.5,
+       "weeks_held": 2,
+       "weeks_started": 1,
+       "proj_rest": 55.0,
+       "starter_vor": -4.3,
+       "proj_vor": 4.3,
+       "replacement_ppg": 10.13,
+       "still_rostered": true,
+       "benched": false
+      }
+     ],
+     "realized": -4.3,
+     "future": 4.3,
+     "realized_raw": 5.8,
+     "future_raw": 55.0,
+     "haul": -0.0,
+     "in_playoff_field": true,
+     "net": -24.0,
+     "z": -0.54,
+     "grade": "C+",
+     "net_per_week": -12.0
+    }
+   ],
+   "margin": 48.0,
+   "winner": "Johnny Marcks",
+   "loser": "Derek Booker",
+   "two_team": true
+  },
+  {
+   "trade_id": "2026-11-12-09",
+   "week": 10,
+   "date_epoch_ms": "",
+   "weeks_elapsed": 3,
+   "sides": [
+    {
+     "team_id": 7,
+     "manager": "Corey Ploss",
+     "received": [
+      {
+       "player": "George Pickens",
+       "pos": "WR",
+       "starter_pts": 35.5,
+       "raw_pts": 79.0,
+       "weeks_held": 3,
+       "weeks_started": 2,
+       "proj_rest": 61.8,
+       "starter_vor": 15.2,
+       "proj_vor": 11.1,
+       "replacement_ppg": 10.13,
+       "still_rostered": true,
+       "benched": false
+      },
+      {
+       "player": "Corey Kiner",
+       "pos": "RB",
+       "starter_pts": 0,
+       "raw_pts": 5.3,
+       "weeks_held": 1,
+       "weeks_started": 0,
+       "proj_rest": 22.0,
+       "starter_vor": 0.0,
+       "proj_vor": 0.0,
+       "replacement_ppg": 9.05,
+       "still_rostered": false,
+       "benched": false
+      }
+     ],
+     "realized": 15.2,
+     "future": 11.1,
+     "realized_raw": 35.5,
+     "future_raw": 83.8,
+     "haul": 26.3,
+     "in_playoff_field": true,
+     "net": 22.1,
+     "z": 0.5,
+     "grade": "B+",
+     "net_per_week": 7.4
+    },
+    {
+     "team_id": 6,
+     "manager": "Dakota Bender",
+     "received": [
+      {
+       "player": "Rashee Rice",
+       "pos": "WR",
+       "starter_pts": 24.5,
+       "raw_pts": 28.4,
+       "weeks_held": 3,
+       "weeks_started": 2,
+       "proj_rest": 21.1,
+       "starter_vor": 4.2,
+       "proj_vor": 0.0,
+       "replacement_ppg": 10.13,
+       "still_rostered": false,
+       "benched": false
+      }
+     ],
+     "realized": 4.2,
+     "future": 0.0,
+     "realized_raw": 24.5,
+     "future_raw": 21.1,
+     "haul": 4.2,
+     "in_playoff_field": false,
+     "net": -22.1,
+     "z": -0.5,
+     "grade": "C+",
+     "net_per_week": -7.4
+    }
+   ],
+   "margin": 44.2,
+   "winner": "Corey Ploss",
+   "loser": "Dakota Bender",
+   "two_team": true
+  },
+  {
+   "trade_id": "2026-11-25-12",
+   "week": 12,
+   "date_epoch_ms": "",
+   "weeks_elapsed": 1,
+   "sides": [
+    {
+     "team_id": 7,
+     "manager": "Corey Ploss",
+     "received": [
+      {
+       "player": "Jonah Coleman",
+       "pos": "RB",
+       "starter_pts": 15.2,
+       "raw_pts": 15.2,
+       "weeks_held": 1,
+       "weeks_started": 1,
+       "proj_rest": 78.2,
+       "starter_vor": 6.1,
+       "proj_vor": 33.0,
+       "replacement_ppg": 9.05,
+       "still_rostered": true,
+       "benched": false
+      }
+     ],
+     "realized": 6.1,
+     "future": 33.0,
+     "realized_raw": 15.2,
+     "future_raw": 78.2,
+     "haul": 39.1,
+     "in_playoff_field": true,
+     "net": 21.5,
+     "z": 0.48,
+     "grade": "B+",
+     "net_per_week": 21.5
+    },
+    {
+     "team_id": 6,
+     "manager": "Dakota Bender",
+     "received": [
+      {
+       "player": "Emmett Johnson",
+       "pos": "RB",
+       "starter_pts": 19.6,
+       "raw_pts": 19.6,
+       "weeks_held": 1,
+       "weeks_started": 1,
+       "proj_rest": 14.7,
+       "starter_vor": 10.6,
+       "proj_vor": 0.0,
+       "replacement_ppg": 9.05,
+       "still_rostered": true,
+       "benched": true
+      },
+      {
+       "player": "Tee Higgins",
+       "pos": "WR",
+       "starter_pts": 0,
+       "raw_pts": 0.0,
+       "weeks_held": 1,
+       "weeks_started": 0,
+       "proj_rest": 27.4,
+       "starter_vor": 0.0,
+       "proj_vor": 7.1,
+       "replacement_ppg": 10.13,
+       "still_rostered": true,
+       "benched": false
+      }
+     ],
+     "realized": 10.6,
+     "future": 7.1,
+     "realized_raw": 19.6,
+     "future_raw": 42.1,
+     "haul": 17.6,
+     "in_playoff_field": false,
+     "net": -21.5,
+     "z": -0.48,
+     "grade": "C+",
+     "net_per_week": -21.5
+    }
+   ],
+   "margin": 43.0,
+   "winner": "Corey Ploss",
+   "loser": "Dakota Bender",
+   "two_team": true
+  },
+  {
+   "trade_id": "2026-12-02-16",
+   "week": 13,
+   "date_epoch_ms": "",
+   "weeks_elapsed": 1,
+   "sides": [
+    {
+     "team_id": 8,
+     "manager": "Kyle Torpey",
+     "received": [
+      {
+       "player": "Chris Olave",
+       "pos": "WR",
+       "starter_pts": 0,
+       "raw_pts": 0,
+       "weeks_held": 0,
+       "weeks_started": 0,
+       "proj_rest": 74.2,
+       "starter_vor": 0.0,
+       "proj_vor": 23.6,
+       "replacement_ppg": 10.13,
+       "still_rostered": true,
+       "benched": false
+      }
+     ],
+     "realized": 0.0,
+     "future": 23.6,
+     "realized_raw": 0,
+     "future_raw": 74.2,
+     "haul": 23.6,
+     "in_playoff_field": true,
+     "net": 18.8,
+     "z": 0.42,
+     "grade": "B+",
+     "net_per_week": 18.8
+    },
+    {
+     "team_id": 1,
+     "manager": "Derek Booker",
+     "received": [
+      {
+       "player": "Emeka Egbuka",
+       "pos": "WR",
+       "starter_pts": 0,
+       "raw_pts": 0,
+       "weeks_held": 0,
+       "weeks_started": 0,
+       "proj_rest": 55.5,
+       "starter_vor": 0.0,
+       "proj_vor": 4.8,
+       "replacement_ppg": 10.13,
+       "still_rostered": true,
+       "benched": false
+      },
+      {
+       "player": "Garrett Wilson",
+       "pos": "WR",
+       "starter_pts": 0,
+       "raw_pts": 0,
+       "weeks_held": 0,
+       "weeks_started": 0,
+       "proj_rest": 53.9,
+       "starter_vor": 0.0,
+       "proj_vor": 0.0,
+       "replacement_ppg": 10.13,
+       "still_rostered": true,
+       "benched": true
+      }
+     ],
+     "realized": 0.0,
+     "future": 4.8,
+     "realized_raw": 0,
+     "future_raw": 109.4,
+     "haul": 4.8,
+     "in_playoff_field": true,
+     "net": -18.8,
+     "z": -0.42,
+     "grade": "C+",
+     "net_per_week": -18.8
+    }
+   ],
+   "margin": 37.6,
+   "winner": "Kyle Torpey",
+   "loser": "Derek Booker",
+   "two_team": true
+  },
+  {
+   "trade_id": "2026-10-08-02",
+   "week": 5,
+   "date_epoch_ms": "",
+   "weeks_elapsed": 8,
+   "sides": [
+    {
+     "team_id": 6,
+     "manager": "Dakota Bender",
+     "received": [
+      {
+       "player": "D'Andre Swift",
+       "pos": "RB",
+       "starter_pts": 131.4,
+       "raw_pts": 131.4,
+       "weeks_held": 2,
+       "weeks_started": 7,
+       "proj_rest": 30.2,
+       "starter_vor": 68.0,
+       "proj_vor": 12.1,
+       "replacement_ppg": 9.05,
+       "still_rostered": false,
+       "benched": false
+      },
+      {
+       "player": "Justin Jefferson",
+       "pos": "WR",
+       "starter_pts": 95.8,
+       "raw_pts": 95.8,
+       "weeks_held": 8,
+       "weeks_started": 7,
+       "proj_rest": 36.7,
+       "starter_vor": 24.9,
+       "proj_vor": 16.4,
+       "replacement_ppg": 10.13,
+       "still_rostered": true,
+       "benched": false
+      },
+      {
+       "player": "Jadarian Price",
+       "pos": "RB",
+       "starter_pts": 0,
+       "raw_pts": 33.3,
+       "weeks_held": 4,
+       "weeks_started": 0,
+       "proj_rest": 18.9,
+       "starter_vor": 0.0,
+       "proj_vor": 0.0,
+       "replacement_ppg": 9.05,
+       "still_rostered": false,
+       "benched": false
+      }
+     ],
+     "realized": 92.9,
+     "future": 28.5,
+     "realized_raw": 227.2,
+     "future_raw": 85.8,
+     "haul": 121.5,
+     "in_playoff_field": false,
+     "net": 18.1,
+     "z": 0.41,
+     "grade": "B+",
+     "net_per_week": 2.3
+    },
+    {
+     "team_id": 5,
+     "manager": "Jarett Coy",
+     "received": [
+      {
+       "player": "Josh Jacobs",
+       "pos": "RB",
+       "starter_pts": 43.8,
+       "raw_pts": 43.8,
+       "weeks_held": 1,
+       "weeks_started": 3,
+       "proj_rest": 75.1,
+       "starter_vor": 16.6,
+       "proj_vor": 29.9,
+       "replacement_ppg": 9.05,
+       "still_rostered": false,
+       "benched": false
+      },
+      {
+       "player": "Luther Burden III",
+       "pos": "WR",
+       "starter_pts": 100.2,
+       "raw_pts": 100.2,
+       "weeks_held": 8,
+       "weeks_started": 7,
+       "proj_rest": 24.9,
+       "starter_vor": 29.3,
+       "proj_vor": 4.6,
+       "replacement_ppg": 10.13,
+       "still_rostered": false,
+       "benched": false
+      },
+      {
+       "player": "Jonathan Taylor",
+       "pos": "RB",
+       "starter_pts": 86.4,
+       "raw_pts": 119.3,
+       "weeks_held": 2,
+       "weeks_started": 7,
+       "proj_rest": 66.4,
+       "starter_vor": 23.0,
+       "proj_vor": 0.0,
+       "replacement_ppg": 9.05,
+       "still_rostered": true,
+       "benched": true
+      }
+     ],
+     "realized": 69.0,
+     "future": 34.5,
+     "realized_raw": 230.4,
+     "future_raw": 166.4,
+     "haul": 103.4,
+     "in_playoff_field": true,
+     "net": -18.1,
+     "z": -0.41,
+     "grade": "C+",
+     "net_per_week": -2.3
+    }
+   ],
+   "margin": 36.2,
+   "winner": "Dakota Bender",
+   "loser": "Jarett Coy",
+   "two_team": true
+  },
+  {
+   "trade_id": "2026-11-10-07",
+   "week": 10,
+   "date_epoch_ms": "",
+   "weeks_elapsed": 3,
+   "sides": [
+    {
+     "team_id": 1,
+     "manager": "Derek Booker",
+     "received": [
+      {
+       "player": "Saquon Barkley",
+       "pos": "RB",
+       "starter_pts": 0.7,
+       "raw_pts": 14.2,
+       "weeks_held": 3,
+       "weeks_started": 1,
+       "proj_rest": 54.5,
+       "starter_vor": -8.4,
+       "proj_vor": 9.3,
+       "replacement_ppg": 9.05,
+       "still_rostered": true,
+       "benched": false
+      }
+     ],
+     "realized": -8.4,
+     "future": 9.3,
+     "realized_raw": 0.7,
+     "future_raw": 54.5,
+     "haul": 0.9,
+     "in_playoff_field": true,
+     "net": 7.8,
+     "z": 0.17,
+     "grade": "B",
+     "net_per_week": 2.6
+    },
+    {
+     "team_id": 6,
+     "manager": "Dakota Bender",
+     "received": [
+      {
+       "player": "Jayden Daniels",
+       "pos": "QB",
+       "starter_pts": 44.9,
+       "raw_pts": 44.9,
+       "weeks_held": 3,
+       "weeks_started": 3,
+       "proj_rest": 40.7,
+       "starter_vor": -5.0,
+       "proj_vor": 7.4,
+       "replacement_ppg": 16.65,
+       "still_rostered": true,
+       "benched": false
+      },
+      {
+       "player": "Antonio Williams",
+       "pos": "WR",
+       "starter_pts": 7.2,
+       "raw_pts": 40.6,
+       "weeks_held": 3,
+       "weeks_started": 1,
+       "proj_rest": 0,
+       "starter_vor": -2.9,
+       "proj_vor": 0.0,
+       "replacement_ppg": 10.13,
+       "still_rostered": false,
+       "benched": false
+      },
+      {
+       "player": "Adonai Mitchell",
+       "pos": "WR",
+       "starter_pts": 13.9,
+       "raw_pts": 29.4,
+       "weeks_held": 0,
+       "weeks_started": 2,
+       "proj_rest": 9.7,
+       "starter_vor": -6.4,
+       "proj_vor": 0.0,
+       "replacement_ppg": 10.13,
+       "still_rostered": false,
+       "benched": false
+      }
+     ],
+     "realized": -14.3,
+     "future": 7.4,
+     "realized_raw": 66.0,
+     "future_raw": 50.4,
+     "haul": -6.9,
+     "in_playoff_field": false,
+     "net": -7.8,
+     "z": -0.17,
+     "grade": "B-",
+     "net_per_week": -2.6
+    }
+   ],
+   "margin": 15.6,
+   "winner": "Derek Booker",
+   "loser": "Dakota Bender",
+   "two_team": true
+  },
+  {
+   "trade_id": "2026-11-25-13",
+   "week": 12,
+   "date_epoch_ms": "",
+   "weeks_elapsed": 1,
+   "sides": [
+    {
+     "team_id": 7,
+     "manager": "Corey Ploss",
+     "received": [
+      {
+       "player": "Emmett Johnson",
+       "pos": "RB",
+       "starter_pts": 19.6,
+       "raw_pts": 19.6,
+       "weeks_held": 0,
+       "weeks_started": 1,
+       "proj_rest": 39.0,
+       "starter_vor": 10.6,
+       "proj_vor": 0.0,
+       "replacement_ppg": 9.05,
+       "still_rostered": false,
+       "benched": false
+      }
+     ],
+     "realized": 10.6,
+     "future": 0.0,
+     "realized_raw": 19.6,
+     "future_raw": 39.0,
+     "haul": 10.6,
+     "in_playoff_field": true,
+     "net": 5.8,
+     "z": 0.13,
+     "grade": "B",
+     "net_per_week": 5.8
+    },
+    {
+     "team_id": 5,
+     "manager": "Jarett Coy",
+     "received": [
+      {
+       "player": "Ashton Jeanty",
+       "pos": "RB",
+       "starter_pts": 13.8,
+       "raw_pts": 13.8,
+       "weeks_held": 1,
+       "weeks_started": 1,
+       "proj_rest": 67.7,
+       "starter_vor": 4.8,
+       "proj_vor": 0.0,
+       "replacement_ppg": 9.05,
+       "still_rostered": false,
+       "benched": false
+      },
+      {
+       "player": "Jonathan Taylor",
+       "pos": "RB",
+       "starter_pts": 0,
+       "raw_pts": 32.9,
+       "weeks_held": 1,
+       "weeks_started": 0,
+       "proj_rest": 66.4,
+       "starter_vor": 0.0,
+       "proj_vor": 0.0,
+       "replacement_ppg": 9.05,
+       "still_rostered": true,
+       "benched": true
+      }
+     ],
+     "realized": 4.8,
+     "future": 0.0,
+     "realized_raw": 13.8,
+     "future_raw": 134.1,
+     "haul": 4.8,
+     "in_playoff_field": true,
+     "net": -5.8,
+     "z": -0.13,
+     "grade": "B-",
+     "net_per_week": -5.8
+    }
+   ],
+   "margin": 11.6,
+   "winner": "Corey Ploss",
+   "loser": "Jarett Coy",
+   "two_team": true
+  },
+  {
+   "trade_id": "2026-12-02-15",
+   "week": 13,
+   "date_epoch_ms": "",
+   "weeks_elapsed": 1,
+   "sides": [
+    {
+     "team_id": 6,
+     "manager": "Dakota Bender",
+     "received": [
+      {
+       "player": "DJ Moore",
+       "pos": "WR",
+       "starter_pts": 0,
+       "raw_pts": 0,
+       "weeks_held": 0,
+       "weeks_started": 0,
+       "proj_rest": 25.9,
+       "starter_vor": 0.0,
+       "proj_vor": 5.7,
+       "replacement_ppg": 10.13,
+       "still_rostered": true,
+       "benched": false
+      }
+     ],
+     "realized": 0.0,
+     "future": 5.7,
+     "realized_raw": 0,
+     "future_raw": 25.9,
+     "haul": 5.7,
+     "in_playoff_field": false,
+     "net": 5.7,
+     "z": 0.13,
+     "grade": "B",
+     "net_per_week": 5.7
+    },
+    {
+     "team_id": 7,
+     "manager": "Corey Ploss",
+     "received": [
+      {
+       "player": "Rashee Rice",
+       "pos": "WR",
+       "starter_pts": 0,
+       "raw_pts": 0,
+       "weeks_held": 0,
+       "weeks_started": 0,
+       "proj_rest": 55.1,
+       "starter_vor": 0.0,
+       "proj_vor": 0.0,
+       "replacement_ppg": 10.13,
+       "still_rostered": true,
+       "benched": true
+      }
+     ],
+     "realized": 0.0,
+     "future": 0.0,
+     "realized_raw": 0,
+     "future_raw": 55.1,
+     "haul": 0.0,
+     "in_playoff_field": true,
+     "net": -5.7,
+     "z": -0.13,
+     "grade": "B-",
+     "net_per_week": -5.7
+    }
+   ],
+   "margin": 11.4,
+   "winner": "Dakota Bender",
+   "loser": "Corey Ploss",
+   "two_team": true
+  },
+  {
+   "trade_id": "2026-12-01-14",
+   "week": 13,
+   "date_epoch_ms": "",
+   "weeks_elapsed": 1,
+   "sides": [
+    {
+     "team_id": 5,
+     "manager": "Jarett Coy",
+     "received": [
+      {
+       "player": "Christian Watson",
+       "pos": "WR",
+       "starter_pts": 0,
+       "raw_pts": 0,
+       "weeks_held": 0,
+       "weeks_started": 0,
+       "proj_rest": 69.1,
+       "starter_vor": 0.0,
+       "proj_vor": 18.4,
+       "replacement_ppg": 10.13,
+       "still_rostered": true,
+       "benched": false
+      }
+     ],
+     "realized": 0.0,
+     "future": 18.4,
+     "realized_raw": 0,
+     "future_raw": 69.1,
+     "haul": 18.4,
+     "in_playoff_field": true,
+     "net": 2.3,
+     "z": 0.05,
+     "grade": "B",
+     "net_per_week": 2.3
+    },
+    {
+     "team_id": 12,
+     "manager": "Angelo Hernandez",
+     "received": [
+      {
+       "player": "Rhamondre Stevenson",
+       "pos": "RB",
+       "starter_pts": 0,
+       "raw_pts": 0,
+       "weeks_held": 0,
+       "weeks_started": 0,
+       "proj_rest": 29.6,
+       "starter_vor": 0.0,
+       "proj_vor": 11.5,
+       "replacement_ppg": 9.05,
+       "still_rostered": true,
+       "benched": false
+      },
+      {
+       "player": "Luther Burden III",
+       "pos": "WR",
+       "starter_pts": 0,
+       "raw_pts": 0,
+       "weeks_held": 0,
+       "weeks_started": 0,
+       "proj_rest": 24.9,
+       "starter_vor": 0.0,
+       "proj_vor": 4.6,
+       "replacement_ppg": 10.13,
+       "still_rostered": true,
+       "benched": false
+      },
+      {
+       "player": "Ashton Jeanty",
+       "pos": "RB",
+       "starter_pts": 0,
+       "raw_pts": 0,
+       "weeks_held": 0,
+       "weeks_started": 0,
+       "proj_rest": 17.3,
+       "starter_vor": 0.0,
+       "proj_vor": 0.0,
+       "replacement_ppg": 9.05,
+       "still_rostered": true,
+       "benched": true
+      }
+     ],
+     "realized": 0.0,
+     "future": 16.1,
+     "realized_raw": 0,
+     "future_raw": 71.8,
+     "haul": 16.1,
+     "in_playoff_field": false,
+     "net": -2.3,
+     "z": -0.05,
+     "grade": "B-",
+     "net_per_week": -2.3
+    }
+   ],
+   "margin": 4.6,
+   "winner": "Jarett Coy",
+   "loser": "Angelo Hernandez",
+   "two_team": true
+  },
+  {
+   "trade_id": "2026-11-12-10",
+   "week": 10,
+   "date_epoch_ms": "",
+   "weeks_elapsed": 3,
+   "sides": [
+    {
+     "team_id": 12,
+     "manager": "Angelo Hernandez",
+     "received": [
+      {
+       "player": "Woody Marks",
+       "pos": "RB",
+       "starter_pts": 7.5,
+       "raw_pts": 16.3,
+       "weeks_held": 3,
+       "weeks_started": 1,
+       "proj_rest": 15.0,
+       "starter_vor": -1.6,
+       "proj_vor": 0.0,
+       "replacement_ppg": 9.05,
+       "still_rostered": false,
+       "benched": false
+      },
+      {
+       "player": "Adonai Mitchell",
+       "pos": "WR",
+       "starter_pts": 13.9,
+       "raw_pts": 29.4,
+       "weeks_held": 3,
+       "weeks_started": 2,
+       "proj_rest": 9.7,
+       "starter_vor": -6.4,
+       "proj_vor": 0.0,
+       "replacement_ppg": 10.13,
+       "still_rostered": false,
+       "benched": false
+      }
+     ],
+     "realized": -7.9,
+     "future": 0.0,
+     "realized_raw": 21.4,
+     "future_raw": 24.7,
+     "haul": -7.9,
+     "in_playoff_field": false,
+     "net": 0.8,
+     "z": 0.02,
+     "grade": "B",
+     "net_per_week": 0.3
+    },
+    {
+     "team_id": 6,
+     "manager": "Dakota Bender",
+     "received": [
+      {
+       "player": "DeMario Douglas",
+       "pos": "WR",
+       "starter_pts": 1.4,
+       "raw_pts": 5.4,
+       "weeks_held": 1,
+       "weeks_started": 1,
+       "proj_rest": 15.8,
+       "starter_vor": -8.7,
+       "proj_vor": 0.0,
+       "replacement_ppg": 10.13,
+       "still_rostered": false,
+       "benched": false
+      }
+     ],
+     "realized": -8.7,
+     "future": 0.0,
+     "realized_raw": 1.4,
+     "future_raw": 15.8,
+     "haul": -8.7,
+     "in_playoff_field": false,
+     "net": -0.8,
+     "z": -0.02,
+     "grade": "B-",
+     "net_per_week": -0.3
+    }
+   ],
+   "margin": 1.6,
+   "winner": "Angelo Hernandez",
+   "loser": "Dakota Bender",
+   "two_team": true
+  }
+ ],
+ "traders": [
+  {
+   "manager": "Johnny Marcks",
+   "trades": 3,
+   "total_net": 77.5,
+   "avg_net": 25.8,
+   "best": 84.9,
+   "worst": -31.4,
+   "realized": 97.8,
+   "future": 29.1,
+   "rank": 1,
+   "grade": "A"
+  },
+  {
+   "manager": "Tyler Scarlett",
+   "trades": 1,
+   "total_net": 47.3,
+   "avg_net": 47.3,
+   "best": 47.3,
+   "worst": 47.3,
+   "realized": 100.7,
+   "future": 50.6,
+   "rank": 2,
+   "grade": "A-"
+  },
+  {
+   "manager": "Kyle Torpey",
+   "trades": 1,
+   "total_net": 18.8,
+   "avg_net": 18.8,
+   "best": 18.8,
+   "worst": 18.8,
+   "realized": 0.0,
+   "future": 23.6,
+   "rank": 3,
+   "grade": "B+"
+  },
+  {
+   "manager": "Angelo Hernandez",
+   "trades": 2,
+   "total_net": -1.5,
+   "avg_net": -0.7,
+   "best": 0.8,
+   "worst": -2.3,
+   "realized": -7.9,
+   "future": 16.1,
+   "rank": 4,
+   "grade": "B-"
+  },
+  {
+   "manager": "Corey Ploss",
+   "trades": 7,
+   "total_net": -12.1,
+   "avg_net": -1.7,
+   "best": 62.3,
+   "worst": -70.8,
+   "realized": 149.7,
+   "future": 114.1,
+   "rank": 5,
+   "grade": "B-"
+  },
+  {
+   "manager": "Dakota Bender",
+   "trades": 9,
+   "total_net": -26.8,
+   "avg_net": -3.0,
+   "best": 70.8,
+   "worst": -100.6,
+   "realized": 153.8,
+   "future": 73.0,
+   "rank": 6,
+   "grade": "C+"
+  },
+  {
+   "manager": "Derek Booker",
+   "trades": 3,
+   "total_net": -35.0,
+   "avg_net": -11.7,
+   "best": 7.8,
+   "worst": -24.0,
+   "realized": -12.7,
+   "future": 18.4,
+   "rank": 7,
+   "grade": "C"
+  },
+  {
+   "manager": "Jarett Coy",
+   "trades": 6,
+   "total_net": -68.2,
+   "avg_net": -11.4,
+   "best": 100.6,
+   "worst": -84.9,
+   "realized": 162.8,
+   "future": 130.5,
+   "rank": 8,
+   "grade": "D"
+  }
+ ]
+}

@@ -1,0 +1,17 @@
+date,week,team_a,team_b,to_a,to_b,source
+2026-09-26,3,Jarett Coy,Johnny Marcks,Justin Jefferson,Kyren Williams|Mike Evans,espn_api
+2026-10-08,5,Jarett Coy,Dakota Bender,Josh Jacobs|Jonathan Taylor|Luther Burden III,Jadarian Price|D'Andre Swift|Justin Jefferson,league_email
+2026-10-09,5,Johnny Marcks,Dakota Bender,Denzel Boston,Colston Loveland,reconstructed
+2026-10-13,6,Tyler Scarlett,Corey Ploss,Christian McCaffrey,Ashton Jeanty|Malik Nabers,league_email
+2026-10-13,6,Jarett Coy,Corey Ploss,Rhamondre Stevenson,Trevor Lawrence|Josh Jacobs|Ollie Gordon II,league_email
+2026-10-22,7,Jarett Coy,Dakota Bender,Tetairoa McMillan|D'Andre Swift,Jonathan Taylor,league_email
+2026-11-10,10,Derek Booker,Dakota Bender,Saquon Barkley,Adonai Mitchell|Antonio Williams|Jayden Daniels,league_email
+2026-11-11,10,Corey Ploss,Dakota Bender,Seth McGowan|Jonathan Taylor,Jonah Coleman|Ollie Gordon II,league_email
+2026-11-12,10,Corey Ploss,Dakota Bender,Corey Kiner|George Pickens,Rashee Rice,league_email
+2026-11-12,10,Angelo Hernandez,Dakota Bender,Adonai Mitchell|Woody Marks,DeMario Douglas,league_email
+2026-11-22,11,Johnny Marcks,Derek Booker,Travis Kelce,Ladd McConkey,league_email
+2026-11-25,12,Corey Ploss,Dakota Bender,Jonah Coleman,Tee Higgins|Emmett Johnson,league_email
+2026-11-25,12,Jarett Coy,Corey Ploss,Jonathan Taylor|Ashton Jeanty,Emmett Johnson,league_email
+2026-12-01,13,Jarett Coy,Angelo Hernandez,Christian Watson,Ashton Jeanty|Rhamondre Stevenson|Luther Burden III,league_email
+2026-12-02,13,Corey Ploss,Dakota Bender,Rashee Rice,DJ Moore,league_email
+2026-12-02,13,Derek Booker,Kyle Torpey,Garrett Wilson|Emeka Egbuka,Chris Olave,league_email

@@ -2,23 +2,34 @@
 
 THE MODEL, in one paragraph
 --------------------------
-A trade grade is inherently relative, so each side is scored on its *margin*
-over the other side, not on its raw haul. A side's haul is two numbers added
-together: points its acquired players have already banked in its STARTING
-lineup since the trade, plus ESPN's projected points for those of them still
-starting over the weeks that remain, playoff weeks included when that manager
-is in the playoff field. Margin = my haul minus theirs. Grades curve off the
-spread of those margins using the same cut points as the draft section, so an
-A- means the same thing in both places.
+A trade is graded as an asset swap: what the players you RECEIVED have
+produced since the trade, against what the players you GAVE UP have produced
+over the same stretch. Both sides are counted over the full window from the
+trade to the end of the season -- weeks already played at their actual points,
+weeks still to come at ESPN's projection, playoff weeks included when that
+manager is in the playoff field -- and regardless of who holds the player now.
 
-Why starting-lineup points and not raw production: it stops a 3-for-1 from
-grading as a win purely because more bodies changed hands, and a player you
-acquired and then benched counts for nothing, which is what actually happened
-to your season.
+Only weeks the player spent in a STARTING lineup count. Points scored on a
+bench never helped anyone, and a season total quietly includes byes, injuries
+and benchings that had nothing to do with the trade. A player nobody could
+start is worth nothing here, which is the honest answer.
 
-Why margin and not absolute haul: two managers swapping big names both post
-huge hauls while nothing was really gained. Margin says who won. A margin near
-zero is a fair trade and grades out around B, which is the honest answer.
+Production counts above positional replacement, because a lineup has fixed
+slots: an acquired player is only worth what he adds over the man he displaced.
+Without that, any 2-for-1 grades as a landslide purely because two starters
+out-score one.
+
+Why the full window and not just the weeks you held him: an earlier version
+counted only points banked while a player stayed on your roster, which meant
+flipping an asset read as having received nothing. It handed a D to the manager
+who turned two weeks of Justin Jefferson into a three-player package, and
+ranked the league's three busiest traders 5th, 6th and 8th. Value that gets
+converted into another trade is not value lost; the trade it was converted into
+is graded on its own terms.
+
+Margin, not absolute haul: two managers swapping big names both post huge
+totals while nothing was really gained. A margin near zero is a fair trade and
+grades out around B, which is the honest answer.
 
 Known limitation, stated on the page too: the number is blind to positional
 need. Trading from strength to fix a hole is good management the margin cannot
@@ -112,6 +123,13 @@ def main():
     reg_weeks = int(season.get("reg_season_weeks") or 14)
     playoff_teams = int(season.get("playoff_teams") or 8)
 
+    # Points per player-week, independent of who owned him. League box scores
+    # are authoritative; the public PPR feed covers weeks he sat on waivers.
+    pts = {}
+    for pid, v in (pub or {}).items():
+        for w, s in (v.get("actual") or {}).items():
+            pts[(int(w), pid)] = s
+
     # ---- weekly index: a player sits on exactly one roster in a given week ----
     wk = {}
     for r in weekly_raw:
@@ -122,6 +140,19 @@ def main():
             "name": r["player"],
             "pos": r["pos"],
         }
+        pts[(int(r["week"]), str(r["player_id"]))] = float(r["points"])
+
+    # Current rosters decide who is still held and still starting. Week
+    # `through` cannot answer that for a trade made this week.
+    cur = {}
+    cur_rows = load("current_roster_2026.csv", required=False)
+    for r in cur_rows or []:
+        cur[str(r["player_id"])] = {"team_id": int(r["team_id"]),
+                                    "started": r["started"] == "1"}
+    if not cur:   # fall back to the last completed week
+        for (w, pid), e in wk.items():
+            if w == through:
+                cur[pid] = {"team_id": e["team_id"], "started": e["started"]}
 
     # ---- who is in the playoff field (drives whether future weeks count) ----
     field, standing = set(), {}
@@ -162,35 +193,43 @@ def main():
                 pid = str(r["player_id"])
                 name, pos = player_name(pid)
 
-                # First week he actually shows up on the new roster. Empirical,
-                # so a trade processed mid-week lands on the right side of it.
+                # The asset is valued from the trade onward, wherever he ends
+                # up. A player flipped on is still value this trade delivered.
                 eff = next((w for w in range(trade_week, through + 1)
-                            if wk.get((w, pid), {}).get("team_id") == team_id), None)
+                            if wk.get((w, pid), {}).get("team_id") == team_id),
+                           trade_week)
 
                 bp = base.get(pos, 0.0)
-                starter_pts = raw_pts = starter_vor = 0.0
-                weeks_held = weeks_started = 0
-                if eff:
-                    for w in range(eff, through + 1):
-                        e = wk.get((w, pid))
-                        if not e or e["team_id"] != team_id:
-                            break          # dropped, or traded on again
-                        weeks_held += 1
-                        raw_pts += e["points"]
-                        if e["started"]:
-                            starter_pts += e["points"]
-                            starter_vor += e["points"] - bp
-                            weeks_started += 1
+                window = [w for w in range(eff, through + 1)]
+                # Started weeks only, under whoever held him. Bench points and
+                # weeks he did not play are not value this trade delivered.
+                started_weeks = [w for w in window
+                                 if wk.get((w, pid), {}).get("started")]
+                starter_pts = sum(pts.get((w, pid), 0.0) for w in started_weeks)
+                starter_vor = starter_pts - bp * len(started_weeks)
+                raw_pts = sum(pts.get((w, pid), 0.0) for w in window)
+
+                weeks_started = len(started_weeks)
+                weeks_held = 0
+                for w in window:
+                    e = wk.get((w, pid))
+                    if not e or e["team_id"] != team_id:
+                        break
+                    weeks_held += 1
 
                 # Future: only players still on this roster AND still starting.
-                still_here = wk.get((through, pid), {}).get("team_id") == team_id
-                starting_now = wk.get((through, pid), {}).get("started", False)
-                proj_rest = proj_vor = 0.0
-                if still_here and starting_now:
-                    pp = ((pub or {}).get(pid) or {}).get("proj") or {}
-                    weeks = horizon_reg + (horizon_post if team_id in field else [])
-                    proj_rest = sum(pp.get(str(w), 0) or 0 for w in weeks)
-                    proj_vor = proj_rest - bp * len(weeks)
+                still_here = cur.get(pid, {}).get("team_id") == team_id
+                starting_now = cur.get(pid, {}).get("started", False)
+                pp = ((pub or {}).get(pid) or {}).get("proj") or {}
+                weeks = horizon_reg + (horizon_post if team_id in field else [])
+                proj_rest = sum(pp.get(str(w), 0) or 0 for w in weeks)
+                # A player riding a bench costs his owner nothing going
+                # forward, so he must not be charged a replacement penalty.
+                holder_in_field = cur.get(pid, {}).get("team_id") in field
+                proj_vor = (proj_rest - bp * len(weeks)) if starting_now else 0.0
+                if starting_now and not holder_in_field:
+                    proj_rest = sum(pp.get(str(w), 0) or 0 for w in horizon_reg)
+                    proj_vor = proj_rest - bp * len(horizon_reg)
 
                 received.append({
                     "player": name, "pos": pos,
@@ -285,7 +324,8 @@ def main():
             "remaining_reg_weeks": horizon_reg,
             "playoff_weeks": horizon_post,
             "trades_found": len(trades),
-            "trades_pruned": len(season.get("pruned_trade_ids") or []),
+            "source_counts": dict(collections.Counter(
+                r.get("source", "unknown") for r in trades_raw)),
             "managers_who_traded": len(traders),
             "no_trade_managers": sorted(
                 {s["manager"] for s in (season.get("standings") or [])
@@ -297,7 +337,8 @@ def main():
     path = os.path.join(DATA, "trade_analysis.json")
     json.dump(out, open(path, "w"), indent=1)
     print(f"wrote {path}")
-    print(f"  {len(trades)} trades graded, {out['meta']['trades_pruned']} pruned by ESPN")
+    print(f"  {len(trades)} trades graded; player lists by source: "
+          f"{out['meta']['source_counts']}")
     print(f"  through week {through}; remaining {horizon_reg}, playoffs {horizon_post}")
     for t in trades:
         s = " vs ".join(f"{x['manager']} {x['net']:+.0f} ({x['grade']})" for x in t["sides"])

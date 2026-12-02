@@ -192,6 +192,20 @@ def main():
     if weekly:
         write_csv("weekly_2026.csv", weekly)
 
+    # Current rosters: a trade made this week has no completed week on the new
+    # roster yet, so without this its future projection resolves to zero.
+    cur = []
+    for team in lg.teams:
+        for pl in team.roster:
+            slot = getattr(pl, "lineupSlot", "") or ""
+            cur.append({"team_id": team.team_id,
+                        "manager": mgr.get(team.team_id, f"team {team.team_id}"),
+                        "player_id": pl.playerId, "player": pl.name,
+                        "pos": pl.position, "slot": slot,
+                        "started": 0 if slot in BENCH else 1})
+    if cur:
+        write_csv("current_roster_2026.csv", cur)
+
     standings = []
     for t in sorted(lg.teams, key=lambda t: (t.standing if t.standing else 99)):
         standings.append({
