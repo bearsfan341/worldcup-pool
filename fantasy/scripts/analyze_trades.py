@@ -36,7 +36,16 @@ import statistics
 import sys
 
 BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-DATA = os.path.join(BASE, "data")
+# FANTASY_DATA lets the fixture suite point this at synthetic input without
+# going near the real data directory.
+DATA = os.environ.get("FANTASY_DATA") or os.path.join(BASE, "data")
+
+# A lineup has fixed slots, so an acquired player is only worth what he adds
+# over the man he displaced. Without that, any 2-for-1 grades as a landslide
+# purely because two starters out-score one. These are the same replacement
+# ranks the draft analysis uses: one QB and one TE per team, and two RB/WR
+# plus the flex spread across twelve rosters.
+REPLACEMENT_RANK = {"QB": 12, "RB": 30, "WR": 30, "TE": 12, "K": 12, "D/ST": 12}
 
 GRADE_CUTS = ((1.2, "A"), (0.7, "A-"), (0.3, "B+"), (0.0, "B"),
               (-0.3, "B-"), (-0.7, "C+"), (-1.2, "C"), (-99.0, "D"))
@@ -48,6 +57,33 @@ def grade(z):
         if z >= cut:
             return g
     return "D"
+
+
+def replacement_ppg(pub, through):
+    """Per-week points of the last startable player at each position.
+
+    Ranked on total points rather than per-game average, so availability
+    counts: a player who misses half the year is not the baseline a manager
+    could actually have fielded every week.
+    """
+    by_pos = collections.defaultdict(list)
+    for v in (pub or {}).values():
+        pos = v.get("pos")
+        if pos not in REPLACEMENT_RANK:
+            continue
+        weeks = [p for w, p in (v.get("actual") or {}).items() if int(w) <= through]
+        if not weeks:
+            continue
+        by_pos[pos].append((sum(weeks), len(weeks)))
+    out = {}
+    for pos, rank in REPLACEMENT_RANK.items():
+        rows = sorted(by_pos.get(pos, []), key=lambda r: -r[0])
+        if not rows:
+            out[pos] = 0.0
+            continue
+        total, games = rows[min(rank, len(rows)) - 1]
+        out[pos] = round(total / max(games, 1), 2)
+    return out
 
 
 def load(name, required=True):
@@ -67,6 +103,10 @@ def main():
     weekly_raw = load("weekly_2026.csv")
     pub = load("public_players_2026.json")
     season = load("season_2026.json")
+
+    base = replacement_ppg(pub, int(season["graded_through_week"]))
+    print("replacement level (pts/week): " +
+          ", ".join(f"{k} {v}" for k, v in sorted(base.items())))
 
     through = int(season["graded_through_week"])
     reg_weeks = int(season.get("reg_season_weeks") or 14)
@@ -127,7 +167,8 @@ def main():
                 eff = next((w for w in range(trade_week, through + 1)
                             if wk.get((w, pid), {}).get("team_id") == team_id), None)
 
-                starter_pts = raw_pts = 0.0
+                bp = base.get(pos, 0.0)
+                starter_pts = raw_pts = starter_vor = 0.0
                 weeks_held = weeks_started = 0
                 if eff:
                     for w in range(eff, through + 1):
@@ -138,16 +179,18 @@ def main():
                         raw_pts += e["points"]
                         if e["started"]:
                             starter_pts += e["points"]
+                            starter_vor += e["points"] - bp
                             weeks_started += 1
 
                 # Future: only players still on this roster AND still starting.
                 still_here = wk.get((through, pid), {}).get("team_id") == team_id
                 starting_now = wk.get((through, pid), {}).get("started", False)
-                proj_rest = 0.0
+                proj_rest = proj_vor = 0.0
                 if still_here and starting_now:
                     pp = ((pub or {}).get(pid) or {}).get("proj") or {}
                     weeks = horizon_reg + (horizon_post if team_id in field else [])
                     proj_rest = sum(pp.get(str(w), 0) or 0 for w in weeks)
+                    proj_vor = proj_rest - bp * len(weeks)
 
                 received.append({
                     "player": name, "pos": pos,
@@ -155,18 +198,23 @@ def main():
                     "raw_pts": round(raw_pts, 1),
                     "weeks_held": weeks_held, "weeks_started": weeks_started,
                     "proj_rest": round(proj_rest, 1),
+                    "starter_vor": round(starter_vor, 1),
+                    "proj_vor": round(proj_vor, 1),
+                    "replacement_ppg": bp,
                     "still_rostered": bool(still_here),
                     "benched": bool(still_here and not starting_now),
                 })
-                realized += starter_pts
-                future += proj_rest
+                realized += starter_vor
+                future += proj_vor
 
-            received.sort(key=lambda p: -(p["starter_pts"] + p["proj_rest"]))
+            received.sort(key=lambda p: -(p["starter_vor"] + p["proj_vor"]))
             sides.append({
                 "team_id": team_id, "manager": mgr,
                 "received": received,
                 "realized": round(realized, 1),
                 "future": round(future, 1),
+                "realized_raw": round(sum(p["starter_pts"] for p in received), 1),
+                "future_raw": round(sum(p["proj_rest"] for p in received), 1),
                 "haul": round(realized + future, 1),
                 "in_playoff_field": team_id in field,
             })
@@ -233,6 +281,7 @@ def main():
             "current_week": season.get("current_week"),
             "reg_season_weeks": reg_weeks,
             "playoff_teams": playoff_teams,
+            "replacement_ppg": base,
             "remaining_reg_weeks": horizon_reg,
             "playoff_weeks": horizon_post,
             "trades_found": len(trades),
