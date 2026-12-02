@@ -19,8 +19,10 @@ BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA = os.path.join(BASE, "data")
 sys.path.insert(0, BASE)
 
-from config import LEAGUE_ID, SWID, ESPN_S2  # noqa: E402
+from credentials import load as load_credentials  # noqa: E402
 from espn_api.football import League  # noqa: E402
+
+LEAGUE_ID, SWID, ESPN_S2 = load_credentials()
 
 SEASON = 2026
 BENCH = {"BE", "IR"}

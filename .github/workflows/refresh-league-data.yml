@@ -1,0 +1,72 @@
+# Weekly league data refresh.
+#
+# ESPN credentials live here as encrypted repository secrets, which is the only
+# home for them that survives: a cloud container gets rebuilt and takes a local
+# config.py with it, and nothing secret can go in the repo because it is public.
+# Secrets are never exposed to fork pull requests, and this workflow only runs
+# on its schedule or when a human presses the button, so forks cannot reach them.
+name: Refresh league data
+
+on:
+  schedule:
+    # Tuesdays 11:43 UTC -- after Monday Night Football has settled.
+    - cron: "43 11 * * 2"
+  workflow_dispatch:
+
+# The site is served from this branch's /docs, so the refresh has to land here.
+env:
+  SITE_BRANCH: claude/espn-fantasy-football-analysis-97ww3r
+
+permissions:
+  contents: write
+
+concurrency:
+  group: refresh-league-data
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: claude/espn-fantasy-football-analysis-97ww3r
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - run: pip install --quiet espn_api requests
+
+      # Public PPR scoring: no credentials, so this step works even if the
+      # cookies have expired. Keeping it first means a stale secret degrades
+      # the refresh instead of failing it outright.
+      - name: Pull public scoring
+        run: python3 fantasy/scripts/pull_public_players.py
+
+      - name: Pull league data
+        env:
+          ESPN_SWID: ${{ secrets.ESPN_SWID }}
+          ESPN_S2: ${{ secrets.ESPN_S2 }}
+        run: |
+          python3 fantasy/scripts/pull_trades_2026.py
+          python3 fantasy/scripts/pull_week.py
+
+      - name: Rebuild the analysis
+        run: |
+          python3 fantasy/scripts/analyze_trades.py
+          for s in build_trade_section build_draft_section; do
+            [ -f "fantasy/scripts/$s.py" ] && python3 "fantasy/scripts/$s.py"
+          done
+
+      - name: Commit the refreshed data
+        run: |
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add fantasy/data docs/index.html
+          if git diff --staged --quiet; then
+            echo "No change this week."
+          else
+            git commit -m "Weekly league data refresh (week of $(date -u +%Y-%m-%d))"
+            git push origin HEAD:"$SITE_BRANCH"
+          fi
