@@ -52,7 +52,10 @@ jobs:
           python3 fantasy/scripts/pull_trades_2026.py
           python3 fantasy/scripts/pull_week.py
 
+      # Never let a analysis bug discard a good pull: the raw data still
+      # gets committed below, which is what makes the failure debuggable.
       - name: Rebuild the analysis
+        continue-on-error: true
         run: |
           python3 fantasy/scripts/analyze_trades.py
           for s in build_trade_section build_draft_section; do
