@@ -26,6 +26,7 @@ def main():
             "replacement_ppg": m["replacement_ppg"],
             "no_trade_managers": m.get("no_trade_managers") or [],
             "playoff_weeks": m.get("playoff_weeks") or [],
+            "reg_season_weeks": m.get("reg_season_weeks"),
         },
         "traders": [{k: t[k] for k in ("rank", "manager", "total_net", "grade", "trades")}
                     for t in a["traders"]],
