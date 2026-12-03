@@ -1893,5 +1893,75 @@
     "Adonai Mitchell"
    ]
   }
- ]
+ ],
+ "superlatives": {
+  "best_trade": {
+   "label": "Best Trade",
+   "manager": "Jarett Coy",
+   "week": 7,
+   "net": 100.6,
+   "grade": "A",
+   "got": [
+    "D'Andre Swift",
+    "Tetairoa McMillan"
+   ],
+   "gave": [
+    "Jonathan Taylor"
+   ],
+   "versus": "Dakota Bender"
+  },
+  "worst_trade": {
+   "label": "Worst Trade",
+   "manager": "Dakota Bender",
+   "week": 7,
+   "net": -100.6,
+   "grade": "D",
+   "got": [
+    "Jonathan Taylor"
+   ],
+   "gave": [
+    "D'Andre Swift",
+    "Tetairoa McMillan"
+   ],
+   "versus": "Jarett Coy"
+  },
+  "same_deal": true,
+  "best_player": {
+   "player": "Christian McCaffrey",
+   "pos": "RB",
+   "manager": "Tyler Scarlett",
+   "week": 6,
+   "value": 151.3,
+   "value_so_far": 100.7,
+   "value_ahead": 50.6,
+   "points": 155.0
+  },
+  "bust": {
+   "player": "Denzel Boston",
+   "pos": "WR",
+   "manager": "Johnny Marcks",
+   "week": 5,
+   "value": -18.5,
+   "value_so_far": -21.0,
+   "value_ahead": 2.5,
+   "points": 49.9
+  },
+  "busiest": {
+   "manager": "Dakota Bender",
+   "trades": 9,
+   "net": -26.8
+  },
+  "one_and_done": {
+   "manager": "Tyler Scarlett",
+   "trades": 1,
+   "total_net": 47.3,
+   "avg_net": 47.3,
+   "best": 47.3,
+   "worst": 47.3,
+   "realized": 100.7,
+   "future": 50.6,
+   "rank": 2,
+   "grade": "A-"
+  }
+ }
 }

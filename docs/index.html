@@ -748,6 +748,48 @@
   }
   .tier-teams { font-size: 14.5px; margin-top: 2px; }
   .tier-blurb { color: var(--text-soft); font-size: 14.5px; margin-top: 4px; }
+  .method {
+    background: var(--surface); border-left: 3px solid var(--accent);
+    padding: 11px 14px; border-radius: 0 6px 6px 0; margin: 0 0 18px;
+    font-size: 14px; line-height: 1.55; color: var(--text-soft);
+  }
+  .method strong { color: var(--text); }
+  .supers { display: grid; gap: 12px; grid-template-columns: repeat(2, 1fr); }
+  .super {
+    background: var(--surface); border: 1px solid var(--line);
+    border-radius: 8px; padding: 14px 16px;
+  }
+  .super-label {
+    font-family: var(--font-display); font-size: 12px; font-weight: 700;
+    text-transform: uppercase; letter-spacing: .1em; color: var(--accent);
+  }
+  .super-name { font-size: 17px; font-weight: 700; margin-top: 3px; }
+  .super-detail { font-size: 14px; color: var(--text-soft); margin-top: 4px; }
+  .tcard {
+    background: var(--surface); border: 1px solid var(--line);
+    border-radius: 8px; padding: 14px 16px; margin-bottom: 10px;
+  }
+  .tcard-head {
+    display: flex; justify-content: space-between; align-items: baseline;
+    gap: 10px; margin-bottom: 9px;
+  }
+  .tcard-week {
+    font-family: var(--font-display); font-size: 12px; font-weight: 700;
+    text-transform: uppercase; letter-spacing: .1em; color: var(--text-soft);
+  }
+  .tside { display: flex; gap: 10px; padding: 5px 0; font-size: 14.5px; }
+  .tside + .tside { border-top: 1px dashed var(--line); }
+  .tside-mgr { flex: 0 0 34%; font-weight: 700; }
+  .tside-got { flex: 1; color: var(--text-soft); }
+  .tside-net { flex: 0 0 68px; text-align: right; font-variant-numeric: tabular-nums; }
+  .tside.win .tside-mgr { color: var(--good); }
+  @media (max-width: 700px) {
+    .supers { grid-template-columns: 1fr; }
+    .tside { flex-wrap: wrap; }
+    .tside-mgr { flex: 1 1 60%; }
+    .tside-net { flex: 0 0 auto; }
+    .tside-got { flex: 1 1 100%; }
+  }
   .grade {
     font-family: var(--font-display); font-weight: 700; font-size: 16px;
     letter-spacing: .04em;
@@ -821,6 +863,7 @@
     <nav class="topnav-links">
       <a href="#draft">Draft</a>
       <a href="#week">This Week</a>
+      <a href="#trades">Trades</a>
       <a href="#rankings">Rankings</a>
       <a href="#managers">Managers</a>
       <a href="#hof">Records</a>
@@ -895,6 +938,36 @@
     </div>
     <div id="week-latest"></div>
     <div class="week-archive" id="week-archive"></div>
+  </section>
+
+  <div class="stub-divider" role="presentation"></div>
+
+  <section id="trades">
+    <div class="section-head">
+      <span class="eyebrow">Deadline Wrapped</span>
+      <h2>2026 Trade Report</h2>
+      <p class="section-sub" id="trades-sub"></p>
+    </div>
+
+    <h3 class="subhead" style="margin-top:34px;">Whose Team Improved Most</h3>
+    <p class="method" id="trades-method-rank"></p>
+    <div class="table-scroll">
+      <table class="standings" id="trade-rank-table">
+        <thead>
+          <tr><th class="num">#</th><th>Manager</th><th class="num">Points Added</th><th class="num">Grade</th><th class="num">Trades</th></tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <p class="section-sub" id="trades-standpat"></p>
+
+    <h3 class="subhead" style="margin-top:34px;">Superlatives</h3>
+    <p class="method" id="trades-method-super"></p>
+    <div class="supers" id="trade-supers"></div>
+
+    <h3 class="subhead" style="margin-top:34px;">Every Trade</h3>
+    <p class="method" id="trades-method-all"></p>
+    <div id="trade-list"></div>
   </section>
 
   <div class="stub-divider" role="presentation"></div>
@@ -1627,6 +1700,117 @@
   document.getElementById("hero-meta").innerHTML =
     'League ID <strong>684189</strong> &nbsp;&middot;&nbsp; <strong>11</strong> complete seasons' +
     (WEEKS.length && WEEKS[0].date ? ' &nbsp;&middot;&nbsp; updated <strong>' + esc(WEEKS[0].date) + '</strong>' : "");
+
+  // ---- trade report ----
+  /* TRADE_DATA_START */
+  var TRADES = {"meta":{"trades_found":16,"graded_through_week":12,"replacement_ppg":{"QB":16.65,"RB":9.05,"WR":10.13,"TE":8.81,"K":9.27,"D/ST":6.27},"no_trade_managers":["Alex Topham","Andrew Campbell","Dustin Gamble","Pj Lannon"]},"traders":[{"rank":1,"manager":"Johnny Marcks","total_net":77.5,"grade":"A","trades":3},{"rank":2,"manager":"Tyler Scarlett","total_net":47.3,"grade":"A-","trades":1},{"rank":3,"manager":"Kyle Torpey","total_net":18.8,"grade":"B+","trades":1},{"rank":4,"manager":"Angelo Hernandez","total_net":-1.5,"grade":"B-","trades":2},{"rank":5,"manager":"Corey Ploss","total_net":-12.1,"grade":"B-","trades":7},{"rank":6,"manager":"Dakota Bender","total_net":-26.8,"grade":"C+","trades":9},{"rank":7,"manager":"Derek Booker","total_net":-35.0,"grade":"C","trades":3},{"rank":8,"manager":"Jarett Coy","total_net":-68.2,"grade":"D","trades":6}],"superlatives":{"best_trade":{"label":"Best Trade","manager":"Jarett Coy","week":7,"net":100.6,"grade":"A","got":["D'Andre Swift","Tetairoa McMillan"],"gave":["Jonathan Taylor"],"versus":"Dakota Bender"},"worst_trade":{"label":"Worst Trade","manager":"Dakota Bender","week":7,"net":-100.6,"grade":"D","got":["Jonathan Taylor"],"gave":["D'Andre Swift","Tetairoa McMillan"],"versus":"Jarett Coy"},"same_deal":true,"best_player":{"player":"Christian McCaffrey","pos":"RB","manager":"Tyler Scarlett","week":6,"value":151.3,"value_so_far":100.7,"value_ahead":50.6,"points":155.0},"bust":{"player":"Denzel Boston","pos":"WR","manager":"Johnny Marcks","week":5,"value":-18.5,"value_so_far":-21.0,"value_ahead":2.5,"points":49.9},"busiest":{"manager":"Dakota Bender","trades":9,"net":-26.8},"one_and_done":{"manager":"Tyler Scarlett","trades":1,"total_net":47.3,"avg_net":47.3,"best":47.3,"worst":47.3,"realized":100.7,"future":50.6,"rank":2,"grade":"A-"}},"trades":[{"week":7,"sides":[{"manager":"Jarett Coy","net":100.6,"grade":"A","received":[{"player":"D'Andre Swift"},{"player":"Tetairoa McMillan"}]},{"manager":"Dakota Bender","net":-100.6,"grade":"D","received":[{"player":"Jonathan Taylor"}]}]},{"week":3,"sides":[{"manager":"Johnny Marcks","net":84.9,"grade":"A","received":[{"player":"Kyren Williams"},{"player":"Mike Evans"}]},{"manager":"Jarett Coy","net":-84.9,"grade":"D","received":[{"player":"Justin Jefferson"}]}]},{"week":10,"sides":[{"manager":"Dakota Bender","net":70.8,"grade":"A","received":[{"player":"Jonah Coleman"},{"player":"Ollie Gordon II"}]},{"manager":"Corey Ploss","net":-70.8,"grade":"D","received":[{"player":"Jonathan Taylor"},{"player":"Seth McGowan"}]}]},{"week":6,"sides":[{"manager":"Corey Ploss","net":62.3,"grade":"A","received":[{"player":"Josh Jacobs"},{"player":"Ollie Gordon II"},{"player":"Trevor Lawrence"}]},{"manager":"Jarett Coy","net":-62.3,"grade":"D","received":[{"player":"Rhamondre Stevenson"}]}]},{"week":6,"sides":[{"manager":"Tyler Scarlett","net":47.3,"grade":"A-","received":[{"player":"Christian McCaffrey"}]},{"manager":"Corey Ploss","net":-47.3,"grade":"C","received":[{"player":"Malik Nabers"},{"player":"Ashton Jeanty"}]}]},{"week":5,"sides":[{"manager":"Dakota Bender","net":31.4,"grade":"A-","received":[{"player":"Colston Loveland"}]},{"manager":"Johnny Marcks","net":-31.4,"grade":"C+","received":[{"player":"Denzel Boston"}]}]},{"week":11,"sides":[{"manager":"Johnny Marcks","net":24.0,"grade":"B+","received":[{"player":"Travis Kelce"}]},{"manager":"Derek Booker","net":-24.0,"grade":"C+","received":[{"player":"Ladd McConkey"}]}]},{"week":10,"sides":[{"manager":"Corey Ploss","net":22.1,"grade":"B+","received":[{"player":"George Pickens"},{"player":"Corey Kiner"}]},{"manager":"Dakota Bender","net":-22.1,"grade":"C+","received":[{"player":"Rashee Rice"}]}]},{"week":12,"sides":[{"manager":"Corey Ploss","net":21.5,"grade":"B+","received":[{"player":"Jonah Coleman"}]},{"manager":"Dakota Bender","net":-21.5,"grade":"C+","received":[{"player":"Emmett Johnson"},{"player":"Tee Higgins"}]}]},{"week":13,"sides":[{"manager":"Kyle Torpey","net":18.8,"grade":"B+","received":[{"player":"Chris Olave"}]},{"manager":"Derek Booker","net":-18.8,"grade":"C+","received":[{"player":"Emeka Egbuka"},{"player":"Garrett Wilson"}]}]},{"week":5,"sides":[{"manager":"Dakota Bender","net":18.1,"grade":"B+","received":[{"player":"D'Andre Swift"},{"player":"Justin Jefferson"},{"player":"Jadarian Price"}]},{"manager":"Jarett Coy","net":-18.1,"grade":"C+","received":[{"player":"Josh Jacobs"},{"player":"Luther Burden III"},{"player":"Jonathan Taylor"}]}]},{"week":10,"sides":[{"manager":"Derek Booker","net":7.8,"grade":"B","received":[{"player":"Saquon Barkley"}]},{"manager":"Dakota Bender","net":-7.8,"grade":"B-","received":[{"player":"Jayden Daniels"},{"player":"Antonio Williams"},{"player":"Adonai Mitchell"}]}]},{"week":12,"sides":[{"manager":"Corey Ploss","net":5.8,"grade":"B","received":[{"player":"Emmett Johnson"}]},{"manager":"Jarett Coy","net":-5.8,"grade":"B-","received":[{"player":"Ashton Jeanty"},{"player":"Jonathan Taylor"}]}]},{"week":13,"sides":[{"manager":"Dakota Bender","net":5.7,"grade":"B","received":[{"player":"DJ Moore"}]},{"manager":"Corey Ploss","net":-5.7,"grade":"B-","received":[{"player":"Rashee Rice"}]}]},{"week":13,"sides":[{"manager":"Jarett Coy","net":2.3,"grade":"B","received":[{"player":"Christian Watson"}]},{"manager":"Angelo Hernandez","net":-2.3,"grade":"B-","received":[{"player":"Rhamondre Stevenson"},{"player":"Luther Burden III"},{"player":"Ashton Jeanty"}]}]},{"week":10,"sides":[{"manager":"Angelo Hernandez","net":0.8,"grade":"B","received":[{"player":"Woody Marks"},{"player":"Adonai Mitchell"}]},{"manager":"Dakota Bender","net":-0.8,"grade":"B-","received":[{"player":"DeMario Douglas"}]}]}]};
+  /* TRADE_DATA_END */
+
+  if (TRADES) {
+    var tsgn = function (v) { return (v > 0 ? "+" : "") + v.toFixed(1); };
+    var gcls = function (g) { return "grade g" + g.charAt(0); };
+    var M = TRADES.meta, S = TRADES.superlatives;
+
+    document.getElementById("trades-sub").textContent =
+      M.trades_found + " trades were made this season. Scored through week " +
+      M.graded_through_week + ", with the weeks still to come counted at ESPN's projections.";
+
+    document.getElementById("trades-method-rank").innerHTML =
+      "<strong>Points Added</strong> is what the players you picked up have scored " +
+      "in a starting lineup since the trade, minus what the players you gave up " +
+      "scored for their new team. Everyone is measured against a freely available " +
+      "replacement at the same position &mdash; roughly " +
+      M.replacement_ppg.RB.toFixed(1) + " points a week for a running back, " +
+      M.replacement_ppg.WR.toFixed(1) + " for a receiver &mdash; because you can only " +
+      "start so many players, so trading two starters for one better one is not the " +
+      "loss a raw point total makes it look.";
+
+    renderTable("#trade-rank-table", [
+      { label: "#", cls: "num", cell: "rank", get: function (r) { return r.rank; } },
+      { label: "Manager", cls: "mgr", cell: "title", get: function (r) { return esc(r.manager); } },
+      { label: "Points Added", cls: "num", get: function (r) {
+          return '<span class="' + (r.total_net > 0 ? "pos" : (r.total_net < 0 ? "neg" : "")) +
+                 '">' + tsgn(r.total_net) + "</span>"; } },
+      { label: "Grade", cls: "num", get: function (r) {
+          return '<span class="' + gcls(r.grade) + '">' + esc(r.grade) + "</span>"; } },
+      { label: "Trades", cls: "num", get: function (r) { return r.trades; } }
+    ], TRADES.traders);
+
+    var sp = M.no_trade_managers || [];
+    document.getElementById("trades-standpat").textContent = sp.length
+      ? "Stood pat, no trades at all: " + sp.join(", ") + "."
+      : "";
+
+    document.getElementById("trades-method-super").innerHTML = S.same_deal
+      ? "Every trade has a winner and a loser, so the best deal of the year and the " +
+        "worst deal of the year are <strong>the same transaction</strong>, seen from each end."
+      : "The biggest single gain and the biggest single loss of the season.";
+
+    var cards = [];
+    function card(label, name, detail) {
+      cards.push('<div class="super"><div class="super-label">' + esc(label) +
+        '</div><div class="super-name">' + esc(name) +
+        '</div><div class="super-detail">' + detail + "</div></div>");
+    }
+    if (S.best_trade) {
+      var b = S.best_trade;
+      card("Best Trade", b.manager + ", week " + b.week,
+        "Got " + esc(b.got.join(", ")) + " from " + esc(b.versus) + " for " +
+        esc(b.gave.join(", ")) + '. <span class="pos">' + tsgn(b.net) + " points</span>.");
+    }
+    if (S.worst_trade) {
+      var w = S.worst_trade;
+      card("Worst Trade", w.manager + ", week " + w.week,
+        "Gave up " + esc(w.gave.join(", ")) + " and got back " + esc(w.got.join(", ")) +
+        '. <span class="neg">' + tsgn(w.net) + " points</span>.");
+    }
+    if (S.best_player) {
+      var bp = S.best_player;
+      card("Best Player Acquired", bp.player + " (" + bp.pos + ")",
+        esc(bp.manager) + " landed him in week " + bp.week + ". " + bp.points.toFixed(1) +
+        ' points in a lineup since, worth <span class="pos">' + tsgn(bp.value_so_far) +
+        "</span> over a replacement starter, with " + tsgn(bp.value_ahead) + " more projected.");
+    }
+    if (S.bust) {
+      var bu = S.bust;
+      card("Biggest Letdown", bu.player + " (" + bu.pos + ")",
+        esc(bu.manager) + " traded for him in week " + bu.week + ". Just " +
+        bu.points.toFixed(1) + ' points in a lineup since, <span class="neg">' +
+        tsgn(bu.value_so_far) + "</span> against a replacement starter.");
+    }
+    if (S.busiest) {
+      card("Busiest Trader", S.busiest.manager,
+        S.busiest.trades + " trades, netting " + tsgn(S.busiest.net) + " points.");
+    }
+    if (S.one_and_done) {
+      card("Best One-and-Done", S.one_and_done.manager,
+        "Made exactly one trade all year and won it by " +
+        tsgn(S.one_and_done.total_net) + " points.");
+    }
+    document.getElementById("trade-supers").innerHTML = cards.join("");
+
+    document.getElementById("trades-method-all").innerHTML =
+      "Each trade lists what every side received and how many points that side " +
+      "gained or lost on the deal. The winner's name is in green. A trade near " +
+      "<strong>zero</strong> was a fair one.";
+
+    var all = TRADES.trades.slice().sort(function (a, b) { return b.week - a.week; });
+    document.getElementById("trade-list").innerHTML = all.map(function (t) {
+      var sides = t.sides.slice().sort(function (a, b) { return b.net - a.net; });
+      return '<div class="tcard"><div class="tcard-head"><span class="tcard-week">Week ' +
+        t.week + '</span><span class="' + gcls(sides[0].grade) + '">' +
+        esc(sides[0].manager) + " wins it</span></div>" +
+        sides.map(function (s) {
+          return '<div class="tside' + (s.net > 0 ? " win" : "") + '">' +
+            '<span class="tside-mgr">' + esc(s.manager) + "</span>" +
+            '<span class="tside-got">gets ' +
+            esc(s.received.map(function (p) { return p.player; }).join(", ") || "nothing") +
+            "</span>" +
+            '<span class="tside-net ' + (s.net > 0 ? "pos" : (s.net < 0 ? "neg" : "")) +
+            '">' + tsgn(s.net) + "</span></div>";
+        }).join("") + "</div>";
+    }).join("");
+  }
 
   // ---- post-draft analysis ----
   /* DRAFT_DATA_START */

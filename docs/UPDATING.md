@@ -122,3 +122,33 @@ weekly starter projections, not a model of ours.
 **Caution on string replacement:** `build_draft_section.py` overwrites the
 `DRAFT_DATA` / `WEEK_DATA` blocks, so any hand edit anchored on `var DRAFT =
 null;` will silently no-op after a build has run. Assert your match count.
+
+## Regenerating the trade report
+
+```
+python3 fantasy/scripts/pull_public_players.py     # public PPR scoring, no login
+python3 fantasy/scripts/pull_trades_2026.py        # league data (needs credentials)
+python3 fantasy/scripts/build_trades_from_source.py
+python3 fantasy/scripts/analyze_trades.py          # -> data/trade_analysis.json
+python3 fantasy/scripts/build_trade_section.py     # injects it into docs/index.html
+```
+
+**The trade list is hand-maintained.** ESPN serves the player list only for
+trades the authenticated team was part of — 6 of 16 in 2026 — and a bare stub
+for everyone else's. `data/trades_2026_source.csv` is the authoritative record,
+built from the league's trade-confirmation emails; every trade ESPN does serve
+matches it exactly. Add new trades there, keeping same-day rows in the order
+they happened, since a player acquired and flipped on the same day reads wrong
+otherwise. `source` records provenance per trade so the page can be honest.
+
+Scoring counts only weeks a player spent in a **starting lineup**, measured
+against positional replacement (QB12/RB30/WR30/TE12, same as the draft
+analysis). Both corrections matter: raw totals credit bench points nobody
+banked, and ignoring replacement makes any 2-for-1 look like a landslide
+because two starters out-score one. Value runs the full window from each trade
+onward regardless of who holds the player now — counting only weeks held made
+flipping an asset read as receiving nothing.
+
+Credentials come from `ESPN_SWID`/`ESPN_S2` in the environment, else the
+gitignored `fantasy/config.py`. The GitHub Actions workflow runs the whole
+pipeline weekly.

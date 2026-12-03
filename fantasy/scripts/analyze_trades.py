@@ -383,6 +383,51 @@ def main():
             })
     chains.sort(key=lambda c: -abs(c["net"]))
 
+    # ---- superlatives ---------------------------------------------------- #
+    # Every two-team trade is zero sum here, so the best deal anyone made and
+    # the worst deal anyone made are necessarily the same transaction seen
+    # from both ends. Said plainly on the page rather than hidden.
+    flat = [(s, tr) for tr in trades for s in tr["sides"]]
+    players = [(p, s, tr) for s, tr in flat for p in s["received"]]
+    one_trade = [t for t in traders if t["trades"] == 1]
+    busiest = max(traders, key=lambda t: t["trades"]) if traders else None
+
+    def side_card(s, tr, label):
+        other = next((o for o in tr["sides"] if o["team_id"] != s["team_id"]), None)
+        return {
+            "label": label, "manager": s["manager"], "week": tr["week"],
+            "net": s["net"], "grade": s["grade"],
+            "got": [p["player"] for p in s["received"]],
+            "gave": [p["player"] for p in (other["received"] if other else [])],
+            "versus": other["manager"] if other else "",
+        }
+
+    best = max(flat, key=lambda x: x[0]["net"]) if flat else None
+    worst = min(flat, key=lambda x: x[0]["net"]) if flat else None
+    top_player = max(players, key=lambda x: x[0]["starter_vor"] + x[0]["proj_vor"]) if players else None
+    bust = min(players, key=lambda x: x[0]["starter_vor"] + x[0]["proj_vor"]) if players else None
+
+    superlatives = {
+        "best_trade": side_card(*best, "Best Trade") if best else None,
+        "worst_trade": side_card(*worst, "Worst Trade") if worst else None,
+        "same_deal": bool(best and worst and best[1]["trade_id"] == worst[1]["trade_id"]),
+        "best_player": ({"player": top_player[0]["player"], "pos": top_player[0]["pos"],
+                         "manager": top_player[1]["manager"], "week": top_player[2]["week"],
+                         "value": round(top_player[0]["starter_vor"] + top_player[0]["proj_vor"], 1),
+                         "value_so_far": top_player[0]["starter_vor"],
+                         "value_ahead": top_player[0]["proj_vor"],
+                         "points": top_player[0]["starter_pts"]} if top_player else None),
+        "bust": ({"player": bust[0]["player"], "pos": bust[0]["pos"],
+                  "manager": bust[1]["manager"], "week": bust[2]["week"],
+                  "value": round(bust[0]["starter_vor"] + bust[0]["proj_vor"], 1),
+                  "value_so_far": bust[0]["starter_vor"],
+                  "value_ahead": bust[0]["proj_vor"],
+                  "points": bust[0]["starter_pts"]} if bust else None),
+        "busiest": ({"manager": busiest["manager"], "trades": busiest["trades"],
+                     "net": busiest["total_net"]} if busiest else None),
+        "one_and_done": (max(one_trade, key=lambda t: t["total_net"]) if one_trade else None),
+    }
+
     out = {
         "meta": {
             "season": 2026,
@@ -404,6 +449,7 @@ def main():
         "trades": trades,
         "traders": traders,
         "chains": chains,
+        "superlatives": superlatives,
     }
     path = os.path.join(DATA, "trade_analysis.json")
     json.dump(out, open(path, "w"), indent=1)
