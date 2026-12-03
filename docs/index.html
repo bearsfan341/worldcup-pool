@@ -748,6 +748,15 @@
   }
   .tier-teams { font-size: 14.5px; margin-top: 2px; }
   .tier-blurb { color: var(--text-soft); font-size: 14.5px; margin-top: 4px; }
+  .hero-portrait {
+    display: block; width: 136px; height: 136px; margin: 0 auto 22px;
+    border-radius: 50%; object-fit: cover;
+    border: 3px solid var(--line);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, .18);
+  }
+  @media (max-width: 700px) {
+    .hero-portrait { width: 108px; height: 108px; margin-bottom: 18px; }
+  }
   .notice {
     background: var(--surface); border: 1px solid var(--line);
     border-left: 3px solid var(--accent); border-radius: 0 8px 8px 0;
@@ -911,6 +920,8 @@
 
   <header class="hero">
     <span class="eyebrow" id="hero-eyebrow" hidden></span>
+    <img class="hero-portrait" src="img/santa.jpg" width="600" height="600"
+         alt="A Wolves of Fantasy manager wearing a Santa hat" loading="eager">
     <h1>Wolves of Fantasy</h1>
     <p class="tagline">Eleven seasons of data, one league that refuses to let anybody forget anything. Every number here comes straight off ESPN for league 684189 (2015&ndash;2025) &mdash; nothing is invented.</p>
     <p class="meta" id="hero-meta"></p>
