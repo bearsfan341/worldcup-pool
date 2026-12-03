@@ -25,10 +25,12 @@ def main():
             "graded_through_week": m["graded_through_week"],
             "replacement_ppg": m["replacement_ppg"],
             "no_trade_managers": m.get("no_trade_managers") or [],
+            "playoff_weeks": m.get("playoff_weeks") or [],
         },
         "traders": [{k: t[k] for k in ("rank", "manager", "total_net", "grade", "trades")}
                     for t in a["traders"]],
         "superlatives": a["superlatives"],
+        "manager_cards": a["manager_cards"],
         "trades": [{
             "week": t["week"],
             "sides": [{"manager": s["manager"], "net": s["net"], "grade": s["grade"],

@@ -59,6 +59,7 @@
        "starter_vor": 45.8,
        "proj_vor": 31.9,
        "replacement_ppg": 9.05,
+       "proj_vor_post": 19.8,
        "still_rostered": true,
        "benched": false
       },
@@ -74,6 +75,7 @@
        "starter_vor": 13.9,
        "proj_vor": 17.8,
        "replacement_ppg": 10.13,
+       "proj_vor_post": 10.1,
        "still_rostered": true,
        "benched": false
       }
@@ -108,6 +110,7 @@
        "starter_vor": 8.9,
        "proj_vor": 0.0,
        "replacement_ppg": 9.05,
+       "proj_vor_post": 0.0,
        "still_rostered": false,
        "benched": false
       }
@@ -155,6 +158,7 @@
        "starter_vor": 68.1,
        "proj_vor": 12.9,
        "replacement_ppg": 9.05,
+       "proj_vor_post": 0.0,
        "still_rostered": true,
        "benched": false
       },
@@ -170,6 +174,7 @@
        "starter_vor": 31.7,
        "proj_vor": 8.5,
        "replacement_ppg": 10.13,
+       "proj_vor_post": 0.0,
        "still_rostered": true,
        "benched": false
       }
@@ -204,6 +209,7 @@
        "starter_vor": 20.0,
        "proj_vor": 16.4,
        "replacement_ppg": 10.13,
+       "proj_vor_post": 0.0,
        "still_rostered": false,
        "benched": false
       }
@@ -251,6 +257,7 @@
        "starter_vor": 32.0,
        "proj_vor": 13.3,
        "replacement_ppg": 9.05,
+       "proj_vor_post": 0.0,
        "still_rostered": false,
        "benched": false
       },
@@ -266,6 +273,7 @@
        "starter_vor": 15.3,
        "proj_vor": 11.0,
        "replacement_ppg": 9.05,
+       "proj_vor_post": 0.0,
        "still_rostered": true,
        "benched": false
       }
@@ -301,6 +309,7 @@
        "starter_vor": 0.9,
        "proj_vor": 0.0,
        "replacement_ppg": 9.05,
+       "proj_vor_post": 0.0,
        "still_rostered": false,
        "benched": false
       },
@@ -316,6 +325,7 @@
        "starter_vor": 0.0,
        "proj_vor": 0.0,
        "replacement_ppg": 9.05,
+       "proj_vor_post": 0.0,
        "still_rostered": true,
        "benched": true
       }
@@ -363,6 +373,7 @@
        "starter_vor": 16.6,
        "proj_vor": 29.9,
        "replacement_ppg": 9.05,
+       "proj_vor_post": 19.9,
        "still_rostered": true,
        "benched": false
       },
@@ -378,6 +389,7 @@
        "starter_vor": 19.8,
        "proj_vor": 11.0,
        "replacement_ppg": 9.05,
+       "proj_vor_post": 0.0,
        "still_rostered": false,
        "benched": false
       },
@@ -393,6 +405,7 @@
        "starter_vor": 5.7,
        "proj_vor": 0.0,
        "replacement_ppg": 16.65,
+       "proj_vor_post": 0.0,
        "still_rostered": false,
        "benched": false
       }
@@ -427,6 +440,7 @@
        "starter_vor": 9.2,
        "proj_vor": 11.5,
        "replacement_ppg": 9.05,
+       "proj_vor_post": 0.0,
        "still_rostered": false,
        "benched": false
       }
@@ -475,6 +489,7 @@
        "starter_vor": 100.7,
        "proj_vor": 50.6,
        "replacement_ppg": 9.05,
+       "proj_vor_post": 31.8,
        "still_rostered": true,
        "benched": false
       }
@@ -510,6 +525,7 @@
        "starter_vor": 32.7,
        "proj_vor": 29.2,
        "replacement_ppg": 10.13,
+       "proj_vor_post": 19.1,
        "still_rostered": true,
        "benched": false
       },
@@ -525,6 +541,7 @@
        "starter_vor": 42.1,
        "proj_vor": 0.0,
        "replacement_ppg": 9.05,
+       "proj_vor_post": 0.0,
        "still_rostered": false,
        "benched": false
       }
@@ -571,6 +588,7 @@
        "starter_vor": 12.9,
        "proj_vor": 0.0,
        "replacement_ppg": 8.81,
+       "proj_vor_post": 0.0,
        "still_rostered": true,
        "benched": true
       }
@@ -605,6 +623,7 @@
        "starter_vor": -21.0,
        "proj_vor": 2.5,
        "replacement_ppg": 10.13,
+       "proj_vor_post": 0.0,
        "still_rostered": true,
        "benched": false
       }
@@ -651,6 +670,7 @@
        "starter_vor": 18.9,
        "proj_vor": 5.1,
        "replacement_ppg": 8.81,
+       "proj_vor_post": 0.0,
        "still_rostered": true,
        "benched": false
       }
@@ -685,6 +705,7 @@
        "starter_vor": -4.3,
        "proj_vor": 4.3,
        "replacement_ppg": 10.13,
+       "proj_vor_post": 1.7,
        "still_rostered": true,
        "benched": false
       }
@@ -731,6 +752,7 @@
        "starter_vor": 15.2,
        "proj_vor": 11.1,
        "replacement_ppg": 10.13,
+       "proj_vor_post": 16.6,
        "still_rostered": true,
        "benched": false
       },
@@ -746,6 +768,7 @@
        "starter_vor": 0.0,
        "proj_vor": 0.0,
        "replacement_ppg": 9.05,
+       "proj_vor_post": 0.0,
        "still_rostered": false,
        "benched": false
       }
@@ -780,6 +803,7 @@
        "starter_vor": 4.2,
        "proj_vor": 0.0,
        "replacement_ppg": 10.13,
+       "proj_vor_post": 0.0,
        "still_rostered": false,
        "benched": false
       }
@@ -827,6 +851,7 @@
        "starter_vor": 6.1,
        "proj_vor": 33.0,
        "replacement_ppg": 9.05,
+       "proj_vor_post": 19.6,
        "still_rostered": true,
        "benched": false
       }
@@ -862,6 +887,7 @@
        "starter_vor": 10.6,
        "proj_vor": 0.0,
        "replacement_ppg": 9.05,
+       "proj_vor_post": 0.0,
        "still_rostered": true,
        "benched": true
       },
@@ -877,6 +903,7 @@
        "starter_vor": 0.0,
        "proj_vor": 7.1,
        "replacement_ppg": 10.13,
+       "proj_vor_post": 0.0,
        "still_rostered": true,
        "benched": false
       }
@@ -923,6 +950,7 @@
        "starter_vor": 0.0,
        "proj_vor": 23.6,
        "replacement_ppg": 10.13,
+       "proj_vor_post": 15.1,
        "still_rostered": true,
        "benched": false
       }
@@ -958,6 +986,7 @@
        "starter_vor": 0.0,
        "proj_vor": 4.8,
        "replacement_ppg": 10.13,
+       "proj_vor_post": 2.1,
        "still_rostered": true,
        "benched": false
       },
@@ -973,6 +1002,7 @@
        "starter_vor": 0.0,
        "proj_vor": 0.0,
        "replacement_ppg": 10.13,
+       "proj_vor_post": 0.0,
        "still_rostered": true,
        "benched": true
       }
@@ -1019,6 +1049,7 @@
        "starter_vor": 68.0,
        "proj_vor": 12.1,
        "replacement_ppg": 9.05,
+       "proj_vor_post": 0.0,
        "still_rostered": false,
        "benched": false
       },
@@ -1034,6 +1065,7 @@
        "starter_vor": 24.9,
        "proj_vor": 16.4,
        "replacement_ppg": 10.13,
+       "proj_vor_post": 0.0,
        "still_rostered": true,
        "benched": false
       },
@@ -1049,6 +1081,7 @@
        "starter_vor": 0.0,
        "proj_vor": 0.0,
        "replacement_ppg": 9.05,
+       "proj_vor_post": 0.0,
        "still_rostered": false,
        "benched": false
       }
@@ -1085,6 +1118,7 @@
        "starter_vor": 16.6,
        "proj_vor": 29.9,
        "replacement_ppg": 9.05,
+       "proj_vor_post": 0.0,
        "still_rostered": false,
        "benched": false
       },
@@ -1100,6 +1134,7 @@
        "starter_vor": 29.3,
        "proj_vor": 4.6,
        "replacement_ppg": 10.13,
+       "proj_vor_post": 0.0,
        "still_rostered": false,
        "benched": false
       },
@@ -1115,6 +1150,7 @@
        "starter_vor": 23.0,
        "proj_vor": 0.0,
        "replacement_ppg": 9.05,
+       "proj_vor_post": 0.0,
        "still_rostered": true,
        "benched": true
       }
@@ -1163,6 +1199,7 @@
        "starter_vor": -8.4,
        "proj_vor": 9.3,
        "replacement_ppg": 9.05,
+       "proj_vor_post": 1.3,
        "still_rostered": true,
        "benched": false
       }
@@ -1199,6 +1236,7 @@
        "starter_vor": -5.0,
        "proj_vor": 7.4,
        "replacement_ppg": 16.65,
+       "proj_vor_post": 0.0,
        "still_rostered": true,
        "benched": false
       },
@@ -1214,6 +1252,7 @@
        "starter_vor": -2.9,
        "proj_vor": 0.0,
        "replacement_ppg": 10.13,
+       "proj_vor_post": 0.0,
        "still_rostered": false,
        "benched": false
       },
@@ -1229,6 +1268,7 @@
        "starter_vor": -6.4,
        "proj_vor": 0.0,
        "replacement_ppg": 10.13,
+       "proj_vor_post": 0.0,
        "still_rostered": false,
        "benched": false
       }
@@ -1275,6 +1315,7 @@
        "starter_vor": 10.6,
        "proj_vor": 0.0,
        "replacement_ppg": 9.05,
+       "proj_vor_post": 0.0,
        "still_rostered": false,
        "benched": false
       }
@@ -1310,6 +1351,7 @@
        "starter_vor": 4.8,
        "proj_vor": 0.0,
        "replacement_ppg": 9.05,
+       "proj_vor_post": 0.0,
        "still_rostered": false,
        "benched": false
       },
@@ -1325,6 +1367,7 @@
        "starter_vor": 0.0,
        "proj_vor": 0.0,
        "replacement_ppg": 9.05,
+       "proj_vor_post": 0.0,
        "still_rostered": true,
        "benched": true
       }
@@ -1371,6 +1414,7 @@
        "starter_vor": 0.0,
        "proj_vor": 5.7,
        "replacement_ppg": 10.13,
+       "proj_vor_post": 0.0,
        "still_rostered": true,
        "benched": false
       }
@@ -1405,6 +1449,7 @@
        "starter_vor": 0.0,
        "proj_vor": 0.0,
        "replacement_ppg": 10.13,
+       "proj_vor_post": 0.0,
        "still_rostered": true,
        "benched": true
       }
@@ -1451,6 +1496,7 @@
        "starter_vor": 0.0,
        "proj_vor": 18.4,
        "replacement_ppg": 10.13,
+       "proj_vor_post": 11.6,
        "still_rostered": true,
        "benched": false
       }
@@ -1487,6 +1533,7 @@
        "starter_vor": 0.0,
        "proj_vor": 11.5,
        "replacement_ppg": 9.05,
+       "proj_vor_post": 0.0,
        "still_rostered": true,
        "benched": false
       },
@@ -1502,6 +1549,7 @@
        "starter_vor": 0.0,
        "proj_vor": 4.6,
        "replacement_ppg": 10.13,
+       "proj_vor_post": 0.0,
        "still_rostered": true,
        "benched": false
       },
@@ -1517,6 +1565,7 @@
        "starter_vor": 0.0,
        "proj_vor": 0.0,
        "replacement_ppg": 9.05,
+       "proj_vor_post": 0.0,
        "still_rostered": true,
        "benched": true
       }
@@ -1563,6 +1612,7 @@
        "starter_vor": -1.6,
        "proj_vor": 0.0,
        "replacement_ppg": 9.05,
+       "proj_vor_post": 0.0,
        "still_rostered": false,
        "benched": false
       },
@@ -1578,6 +1628,7 @@
        "starter_vor": -6.4,
        "proj_vor": 0.0,
        "replacement_ppg": 10.13,
+       "proj_vor_post": 0.0,
        "still_rostered": false,
        "benched": false
       }
@@ -1612,6 +1663,7 @@
        "starter_vor": -8.7,
        "proj_vor": 0.0,
        "replacement_ppg": 10.13,
+       "proj_vor_post": 0.0,
        "still_rostered": false,
        "benched": false
       }
@@ -1963,5 +2015,295 @@
    "rank": 2,
    "grade": "A-"
   }
- }
+ },
+ "manager_cards": [
+  {
+   "manager": "Dakota Bender",
+   "trades": 9,
+   "net": -26.8,
+   "grade": "C+",
+   "record": "4-8",
+   "standing": 11,
+   "in_field": false,
+   "eliminated": false,
+   "games_left": 2,
+   "spent": [
+    "Josh Jacobs",
+    "Jonathan Taylor",
+    "Luther Burden III",
+    "Denzel Boston",
+    "Tetairoa McMillan",
+    "Saquon Barkley",
+    "Seth McGowan",
+    "Corey Kiner",
+    "George Pickens",
+    "Woody Marks"
+   ],
+   "flipped": [
+    "D'Andre Swift",
+    "Jonathan Taylor",
+    "Adonai Mitchell",
+    "Jonah Coleman",
+    "Rashee Rice"
+   ],
+   "holds": [
+    "Justin Jefferson",
+    "Jadarian Price",
+    "Colston Loveland",
+    "Jayden Daniels",
+    "Antonio Williams",
+    "Ollie Gordon II",
+    "DeMario Douglas",
+    "Emmett Johnson",
+    "Tee Higgins",
+    "DJ Moore"
+   ],
+   "playoff_value": 0.0
+  },
+  {
+   "manager": "Corey Ploss",
+   "trades": 7,
+   "net": -12.1,
+   "grade": "B-",
+   "record": "7-5",
+   "standing": 4,
+   "in_field": true,
+   "eliminated": false,
+   "games_left": 2,
+   "spent": [
+    "Christian McCaffrey",
+    "Rhamondre Stevenson",
+    "Jonah Coleman",
+    "Rashee Rice",
+    "Tee Higgins",
+    "DJ Moore"
+   ],
+   "flipped": [
+    "Ollie Gordon II",
+    "Jonathan Taylor",
+    "Ashton Jeanty",
+    "Emmett Johnson"
+   ],
+   "holds": [
+    "Malik Nabers",
+    "Josh Jacobs",
+    "Trevor Lawrence",
+    "Seth McGowan",
+    "George Pickens",
+    "Corey Kiner",
+    "Jonah Coleman",
+    "Rashee Rice"
+   ],
+   "playoff_value": 75.2
+  },
+  {
+   "manager": "Jarett Coy",
+   "trades": 6,
+   "net": -68.2,
+   "grade": "D",
+   "record": "7-5",
+   "standing": 2,
+   "in_field": true,
+   "eliminated": false,
+   "games_left": 2,
+   "spent": [
+    "Kyren Williams",
+    "Mike Evans",
+    "Jadarian Price",
+    "D'Andre Swift",
+    "Trevor Lawrence",
+    "Ollie Gordon II",
+    "Emmett Johnson"
+   ],
+   "flipped": [
+    "Justin Jefferson",
+    "Josh Jacobs",
+    "Jonathan Taylor",
+    "Ashton Jeanty",
+    "Rhamondre Stevenson",
+    "Luther Burden III"
+   ],
+   "holds": [
+    "D'Andre Swift",
+    "Tetairoa McMillan",
+    "Jonathan Taylor",
+    "Christian Watson"
+   ],
+   "playoff_value": 41.5
+  },
+  {
+   "manager": "Johnny Marcks",
+   "trades": 3,
+   "net": 77.5,
+   "grade": "A",
+   "record": "3-9",
+   "standing": 12,
+   "in_field": false,
+   "eliminated": true,
+   "games_left": 2,
+   "spent": [
+    "Justin Jefferson",
+    "Colston Loveland",
+    "Ladd McConkey"
+   ],
+   "flipped": [],
+   "holds": [
+    "Kyren Williams",
+    "Mike Evans",
+    "Denzel Boston",
+    "Travis Kelce"
+   ],
+   "playoff_value": 0.0
+  },
+  {
+   "manager": "Derek Booker",
+   "trades": 3,
+   "net": -35.0,
+   "grade": "C",
+   "record": "10-2",
+   "standing": 1,
+   "in_field": true,
+   "eliminated": false,
+   "games_left": 2,
+   "spent": [
+    "Adonai Mitchell",
+    "Antonio Williams",
+    "Jayden Daniels",
+    "Travis Kelce",
+    "Chris Olave"
+   ],
+   "flipped": [],
+   "holds": [
+    "Saquon Barkley",
+    "Ladd McConkey",
+    "Emeka Egbuka",
+    "Garrett Wilson"
+   ],
+   "playoff_value": 5.1
+  },
+  {
+   "manager": "Angelo Hernandez",
+   "trades": 2,
+   "net": -1.5,
+   "grade": "B-",
+   "record": "5-7",
+   "standing": 9,
+   "in_field": false,
+   "eliminated": false,
+   "games_left": 2,
+   "spent": [
+    "DeMario Douglas",
+    "Christian Watson"
+   ],
+   "flipped": [],
+   "holds": [
+    "Woody Marks",
+    "Adonai Mitchell",
+    "Rhamondre Stevenson",
+    "Luther Burden III",
+    "Ashton Jeanty"
+   ],
+   "playoff_value": 0.0
+  },
+  {
+   "manager": "Tyler Scarlett",
+   "trades": 1,
+   "net": 47.3,
+   "grade": "A-",
+   "record": "7-5",
+   "standing": 3,
+   "in_field": true,
+   "eliminated": false,
+   "games_left": 2,
+   "spent": [
+    "Ashton Jeanty",
+    "Malik Nabers"
+   ],
+   "flipped": [],
+   "holds": [
+    "Christian McCaffrey"
+   ],
+   "playoff_value": 31.8
+  },
+  {
+   "manager": "Kyle Torpey",
+   "trades": 1,
+   "net": 18.8,
+   "grade": "B+",
+   "record": "6-6",
+   "standing": 8,
+   "in_field": true,
+   "eliminated": false,
+   "games_left": 2,
+   "spent": [
+    "Garrett Wilson",
+    "Emeka Egbuka"
+   ],
+   "flipped": [],
+   "holds": [
+    "Chris Olave"
+   ],
+   "playoff_value": 15.1
+  },
+  {
+   "manager": "Alex Topham",
+   "trades": 0,
+   "net": 0.0,
+   "grade": "",
+   "record": "4-8",
+   "standing": 10,
+   "in_field": false,
+   "eliminated": false,
+   "games_left": 2,
+   "spent": [],
+   "flipped": [],
+   "holds": [],
+   "playoff_value": 0.0
+  },
+  {
+   "manager": "Andrew Campbell",
+   "trades": 0,
+   "net": 0.0,
+   "grade": "",
+   "record": "6-6",
+   "standing": 7,
+   "in_field": true,
+   "eliminated": false,
+   "games_left": 2,
+   "spent": [],
+   "flipped": [],
+   "holds": [],
+   "playoff_value": 0.0
+  },
+  {
+   "manager": "Dustin Gamble",
+   "trades": 0,
+   "net": 0.0,
+   "grade": "",
+   "record": "6-6",
+   "standing": 6,
+   "in_field": true,
+   "eliminated": false,
+   "games_left": 2,
+   "spent": [],
+   "flipped": [],
+   "holds": [],
+   "playoff_value": 0.0
+  },
+  {
+   "manager": "Pj Lannon",
+   "trades": 0,
+   "net": 0.0,
+   "grade": "",
+   "record": "7-5",
+   "standing": 5,
+   "in_field": true,
+   "eliminated": false,
+   "games_left": 2,
+   "spent": [],
+   "flipped": [],
+   "holds": [],
+   "playoff_value": 0.0
+  }
+ ]
 }

@@ -765,6 +765,26 @@
   }
   .super-name { font-size: 17px; font-weight: 700; margin-top: 3px; }
   .super-detail { font-size: 14px; color: var(--text-soft); margin-top: 4px; }
+  .mcards { display: grid; gap: 12px; grid-template-columns: repeat(2, 1fr); }
+  .mcard {
+    background: var(--surface); border: 1px solid var(--line);
+    border-radius: 8px; padding: 14px 16px;
+  }
+  .mcard.out { opacity: .82; }
+  .mcard-head {
+    display: flex; justify-content: space-between; align-items: baseline;
+    gap: 10px; margin-bottom: 7px;
+  }
+  .mcard-name { font-size: 17px; font-weight: 700; }
+  .mcard-seed { font-size: 12.5px; color: var(--text-soft); font-weight: 400; }
+  .mcard-net { font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .mcard-flow { font-size: 13.5px; line-height: 1.5; color: var(--text-soft); }
+  .mcard-flow b { color: var(--text); font-weight: 600; }
+  .mcard-po {
+    font-size: 13.5px; line-height: 1.5; margin-top: 8px;
+    padding-top: 8px; border-top: 1px dashed var(--line);
+  }
+  @media (max-width: 700px) { .mcards { grid-template-columns: 1fr; } }
   .tcard {
     background: var(--surface); border: 1px solid var(--line);
     border-radius: 8px; padding: 14px 16px; margin-bottom: 10px;
@@ -861,9 +881,9 @@
   <div class="topnav-inner">
     <span class="topnav-brand">Wolves of Fantasy</span>
     <nav class="topnav-links">
-      <a href="#draft">Draft</a>
-      <a href="#week">This Week</a>
       <a href="#trades">Trades</a>
+      <a href="#week">This Week</a>
+      <a href="#draft">Draft</a>
       <a href="#rankings">Rankings</a>
       <a href="#managers">Managers</a>
       <a href="#hof">Records</a>
@@ -883,6 +903,52 @@
     <p class="meta" id="hero-meta"></p>
     <nav class="chiprow" aria-label="Jump to a manager" id="jumpchips"></nav>
   </header>
+
+  <div class="stub-divider" role="presentation"></div>
+
+  <section id="trades">
+    <div class="section-head">
+      <span class="eyebrow">Deadline Wrapped</span>
+      <h2>2026 Trade Report</h2>
+      <p class="section-sub" id="trades-sub"></p>
+    </div>
+
+    <h3 class="subhead" style="margin-top:34px;">Whose Team Improved Most</h3>
+    <p class="method" id="trades-method-rank"></p>
+    <div class="table-scroll">
+      <table class="standings" id="trade-rank-table">
+        <thead>
+          <tr><th class="num">#</th><th>Manager</th><th class="num">Points Added</th><th class="num">Grade</th><th class="num">Trades</th></tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <p class="section-sub" id="trades-standpat"></p>
+
+    <h3 class="subhead" style="margin-top:34px;">Superlatives</h3>
+    <p class="method" id="trades-method-super"></p>
+    <div class="supers" id="trade-supers"></div>
+
+    <h3 class="subhead" style="margin-top:34px;">Manager by Manager</h3>
+    <p class="method" id="trades-method-mgr"></p>
+    <div class="mcards" id="trade-mcards"></div>
+
+    <h3 class="subhead" style="margin-top:34px;">Every Trade</h3>
+    <p class="method" id="trades-method-all"></p>
+    <div id="trade-list"></div>
+  </section>
+
+  <div class="stub-divider" role="presentation"></div>
+
+  <section id="week">
+    <div class="section-head">
+      <span class="eyebrow">The Latest</span>
+      <h2 id="week-heading">This Week</h2>
+      <p class="section-sub" id="week-sub">Weekly recaps land here through the season &mdash; newest on top, everything before it in the archive.</p>
+    </div>
+    <div id="week-latest"></div>
+    <div class="week-archive" id="week-archive"></div>
+  </section>
 
   <div class="stub-divider" role="presentation"></div>
 
@@ -926,48 +992,6 @@
     </details>
 
     <div class="finding" id="draft-playoffs" style="margin-top:26px;border-left-color:var(--rust);"></div>
-  </section>
-
-  <div class="stub-divider" role="presentation"></div>
-
-  <section id="week">
-    <div class="section-head">
-      <span class="eyebrow">The Latest</span>
-      <h2 id="week-heading">This Week</h2>
-      <p class="section-sub" id="week-sub">Weekly recaps land here through the season &mdash; newest on top, everything before it in the archive.</p>
-    </div>
-    <div id="week-latest"></div>
-    <div class="week-archive" id="week-archive"></div>
-  </section>
-
-  <div class="stub-divider" role="presentation"></div>
-
-  <section id="trades">
-    <div class="section-head">
-      <span class="eyebrow">Deadline Wrapped</span>
-      <h2>2026 Trade Report</h2>
-      <p class="section-sub" id="trades-sub"></p>
-    </div>
-
-    <h3 class="subhead" style="margin-top:34px;">Whose Team Improved Most</h3>
-    <p class="method" id="trades-method-rank"></p>
-    <div class="table-scroll">
-      <table class="standings" id="trade-rank-table">
-        <thead>
-          <tr><th class="num">#</th><th>Manager</th><th class="num">Points Added</th><th class="num">Grade</th><th class="num">Trades</th></tr>
-        </thead>
-        <tbody></tbody>
-      </table>
-    </div>
-    <p class="section-sub" id="trades-standpat"></p>
-
-    <h3 class="subhead" style="margin-top:34px;">Superlatives</h3>
-    <p class="method" id="trades-method-super"></p>
-    <div class="supers" id="trade-supers"></div>
-
-    <h3 class="subhead" style="margin-top:34px;">Every Trade</h3>
-    <p class="method" id="trades-method-all"></p>
-    <div id="trade-list"></div>
   </section>
 
   <div class="stub-divider" role="presentation"></div>
@@ -1703,7 +1727,7 @@
 
   // ---- trade report ----
   /* TRADE_DATA_START */
-  var TRADES = {"meta":{"trades_found":16,"graded_through_week":12,"replacement_ppg":{"QB":16.65,"RB":9.05,"WR":10.13,"TE":8.81,"K":9.27,"D/ST":6.27},"no_trade_managers":["Alex Topham","Andrew Campbell","Dustin Gamble","Pj Lannon"]},"traders":[{"rank":1,"manager":"Johnny Marcks","total_net":77.5,"grade":"A","trades":3},{"rank":2,"manager":"Tyler Scarlett","total_net":47.3,"grade":"A-","trades":1},{"rank":3,"manager":"Kyle Torpey","total_net":18.8,"grade":"B+","trades":1},{"rank":4,"manager":"Angelo Hernandez","total_net":-1.5,"grade":"B-","trades":2},{"rank":5,"manager":"Corey Ploss","total_net":-12.1,"grade":"B-","trades":7},{"rank":6,"manager":"Dakota Bender","total_net":-26.8,"grade":"C+","trades":9},{"rank":7,"manager":"Derek Booker","total_net":-35.0,"grade":"C","trades":3},{"rank":8,"manager":"Jarett Coy","total_net":-68.2,"grade":"D","trades":6}],"superlatives":{"best_trade":{"label":"Best Trade","manager":"Jarett Coy","week":7,"net":100.6,"grade":"A","got":["D'Andre Swift","Tetairoa McMillan"],"gave":["Jonathan Taylor"],"versus":"Dakota Bender"},"worst_trade":{"label":"Worst Trade","manager":"Dakota Bender","week":7,"net":-100.6,"grade":"D","got":["Jonathan Taylor"],"gave":["D'Andre Swift","Tetairoa McMillan"],"versus":"Jarett Coy"},"same_deal":true,"best_player":{"player":"Christian McCaffrey","pos":"RB","manager":"Tyler Scarlett","week":6,"value":151.3,"value_so_far":100.7,"value_ahead":50.6,"points":155.0},"bust":{"player":"Denzel Boston","pos":"WR","manager":"Johnny Marcks","week":5,"value":-18.5,"value_so_far":-21.0,"value_ahead":2.5,"points":49.9},"busiest":{"manager":"Dakota Bender","trades":9,"net":-26.8},"one_and_done":{"manager":"Tyler Scarlett","trades":1,"total_net":47.3,"avg_net":47.3,"best":47.3,"worst":47.3,"realized":100.7,"future":50.6,"rank":2,"grade":"A-"}},"trades":[{"week":7,"sides":[{"manager":"Jarett Coy","net":100.6,"grade":"A","received":[{"player":"D'Andre Swift"},{"player":"Tetairoa McMillan"}]},{"manager":"Dakota Bender","net":-100.6,"grade":"D","received":[{"player":"Jonathan Taylor"}]}]},{"week":3,"sides":[{"manager":"Johnny Marcks","net":84.9,"grade":"A","received":[{"player":"Kyren Williams"},{"player":"Mike Evans"}]},{"manager":"Jarett Coy","net":-84.9,"grade":"D","received":[{"player":"Justin Jefferson"}]}]},{"week":10,"sides":[{"manager":"Dakota Bender","net":70.8,"grade":"A","received":[{"player":"Jonah Coleman"},{"player":"Ollie Gordon II"}]},{"manager":"Corey Ploss","net":-70.8,"grade":"D","received":[{"player":"Jonathan Taylor"},{"player":"Seth McGowan"}]}]},{"week":6,"sides":[{"manager":"Corey Ploss","net":62.3,"grade":"A","received":[{"player":"Josh Jacobs"},{"player":"Ollie Gordon II"},{"player":"Trevor Lawrence"}]},{"manager":"Jarett Coy","net":-62.3,"grade":"D","received":[{"player":"Rhamondre Stevenson"}]}]},{"week":6,"sides":[{"manager":"Tyler Scarlett","net":47.3,"grade":"A-","received":[{"player":"Christian McCaffrey"}]},{"manager":"Corey Ploss","net":-47.3,"grade":"C","received":[{"player":"Malik Nabers"},{"player":"Ashton Jeanty"}]}]},{"week":5,"sides":[{"manager":"Dakota Bender","net":31.4,"grade":"A-","received":[{"player":"Colston Loveland"}]},{"manager":"Johnny Marcks","net":-31.4,"grade":"C+","received":[{"player":"Denzel Boston"}]}]},{"week":11,"sides":[{"manager":"Johnny Marcks","net":24.0,"grade":"B+","received":[{"player":"Travis Kelce"}]},{"manager":"Derek Booker","net":-24.0,"grade":"C+","received":[{"player":"Ladd McConkey"}]}]},{"week":10,"sides":[{"manager":"Corey Ploss","net":22.1,"grade":"B+","received":[{"player":"George Pickens"},{"player":"Corey Kiner"}]},{"manager":"Dakota Bender","net":-22.1,"grade":"C+","received":[{"player":"Rashee Rice"}]}]},{"week":12,"sides":[{"manager":"Corey Ploss","net":21.5,"grade":"B+","received":[{"player":"Jonah Coleman"}]},{"manager":"Dakota Bender","net":-21.5,"grade":"C+","received":[{"player":"Emmett Johnson"},{"player":"Tee Higgins"}]}]},{"week":13,"sides":[{"manager":"Kyle Torpey","net":18.8,"grade":"B+","received":[{"player":"Chris Olave"}]},{"manager":"Derek Booker","net":-18.8,"grade":"C+","received":[{"player":"Emeka Egbuka"},{"player":"Garrett Wilson"}]}]},{"week":5,"sides":[{"manager":"Dakota Bender","net":18.1,"grade":"B+","received":[{"player":"D'Andre Swift"},{"player":"Justin Jefferson"},{"player":"Jadarian Price"}]},{"manager":"Jarett Coy","net":-18.1,"grade":"C+","received":[{"player":"Josh Jacobs"},{"player":"Luther Burden III"},{"player":"Jonathan Taylor"}]}]},{"week":10,"sides":[{"manager":"Derek Booker","net":7.8,"grade":"B","received":[{"player":"Saquon Barkley"}]},{"manager":"Dakota Bender","net":-7.8,"grade":"B-","received":[{"player":"Jayden Daniels"},{"player":"Antonio Williams"},{"player":"Adonai Mitchell"}]}]},{"week":12,"sides":[{"manager":"Corey Ploss","net":5.8,"grade":"B","received":[{"player":"Emmett Johnson"}]},{"manager":"Jarett Coy","net":-5.8,"grade":"B-","received":[{"player":"Ashton Jeanty"},{"player":"Jonathan Taylor"}]}]},{"week":13,"sides":[{"manager":"Dakota Bender","net":5.7,"grade":"B","received":[{"player":"DJ Moore"}]},{"manager":"Corey Ploss","net":-5.7,"grade":"B-","received":[{"player":"Rashee Rice"}]}]},{"week":13,"sides":[{"manager":"Jarett Coy","net":2.3,"grade":"B","received":[{"player":"Christian Watson"}]},{"manager":"Angelo Hernandez","net":-2.3,"grade":"B-","received":[{"player":"Rhamondre Stevenson"},{"player":"Luther Burden III"},{"player":"Ashton Jeanty"}]}]},{"week":10,"sides":[{"manager":"Angelo Hernandez","net":0.8,"grade":"B","received":[{"player":"Woody Marks"},{"player":"Adonai Mitchell"}]},{"manager":"Dakota Bender","net":-0.8,"grade":"B-","received":[{"player":"DeMario Douglas"}]}]}]};
+  var TRADES = {"meta":{"trades_found":16,"graded_through_week":12,"replacement_ppg":{"QB":16.65,"RB":9.05,"WR":10.13,"TE":8.81,"K":9.27,"D/ST":6.27},"no_trade_managers":["Alex Topham","Andrew Campbell","Dustin Gamble","Pj Lannon"],"playoff_weeks":[15,16,17]},"traders":[{"rank":1,"manager":"Johnny Marcks","total_net":77.5,"grade":"A","trades":3},{"rank":2,"manager":"Tyler Scarlett","total_net":47.3,"grade":"A-","trades":1},{"rank":3,"manager":"Kyle Torpey","total_net":18.8,"grade":"B+","trades":1},{"rank":4,"manager":"Angelo Hernandez","total_net":-1.5,"grade":"B-","trades":2},{"rank":5,"manager":"Corey Ploss","total_net":-12.1,"grade":"B-","trades":7},{"rank":6,"manager":"Dakota Bender","total_net":-26.8,"grade":"C+","trades":9},{"rank":7,"manager":"Derek Booker","total_net":-35.0,"grade":"C","trades":3},{"rank":8,"manager":"Jarett Coy","total_net":-68.2,"grade":"D","trades":6}],"superlatives":{"best_trade":{"label":"Best Trade","manager":"Jarett Coy","week":7,"net":100.6,"grade":"A","got":["D'Andre Swift","Tetairoa McMillan"],"gave":["Jonathan Taylor"],"versus":"Dakota Bender"},"worst_trade":{"label":"Worst Trade","manager":"Dakota Bender","week":7,"net":-100.6,"grade":"D","got":["Jonathan Taylor"],"gave":["D'Andre Swift","Tetairoa McMillan"],"versus":"Jarett Coy"},"same_deal":true,"best_player":{"player":"Christian McCaffrey","pos":"RB","manager":"Tyler Scarlett","week":6,"value":151.3,"value_so_far":100.7,"value_ahead":50.6,"points":155.0},"bust":{"player":"Denzel Boston","pos":"WR","manager":"Johnny Marcks","week":5,"value":-18.5,"value_so_far":-21.0,"value_ahead":2.5,"points":49.9},"busiest":{"manager":"Dakota Bender","trades":9,"net":-26.8},"one_and_done":{"manager":"Tyler Scarlett","trades":1,"total_net":47.3,"avg_net":47.3,"best":47.3,"worst":47.3,"realized":100.7,"future":50.6,"rank":2,"grade":"A-"}},"manager_cards":[{"manager":"Dakota Bender","trades":9,"net":-26.8,"grade":"C+","record":"4-8","standing":11,"in_field":false,"eliminated":false,"games_left":2,"spent":["Josh Jacobs","Jonathan Taylor","Luther Burden III","Denzel Boston","Tetairoa McMillan","Saquon Barkley","Seth McGowan","Corey Kiner","George Pickens","Woody Marks"],"flipped":["D'Andre Swift","Jonathan Taylor","Adonai Mitchell","Jonah Coleman","Rashee Rice"],"holds":["Justin Jefferson","Jadarian Price","Colston Loveland","Jayden Daniels","Antonio Williams","Ollie Gordon II","DeMario Douglas","Emmett Johnson","Tee Higgins","DJ Moore"],"playoff_value":0.0},{"manager":"Corey Ploss","trades":7,"net":-12.1,"grade":"B-","record":"7-5","standing":4,"in_field":true,"eliminated":false,"games_left":2,"spent":["Christian McCaffrey","Rhamondre Stevenson","Jonah Coleman","Rashee Rice","Tee Higgins","DJ Moore"],"flipped":["Ollie Gordon II","Jonathan Taylor","Ashton Jeanty","Emmett Johnson"],"holds":["Malik Nabers","Josh Jacobs","Trevor Lawrence","Seth McGowan","George Pickens","Corey Kiner","Jonah Coleman","Rashee Rice"],"playoff_value":75.2},{"manager":"Jarett Coy","trades":6,"net":-68.2,"grade":"D","record":"7-5","standing":2,"in_field":true,"eliminated":false,"games_left":2,"spent":["Kyren Williams","Mike Evans","Jadarian Price","D'Andre Swift","Trevor Lawrence","Ollie Gordon II","Emmett Johnson"],"flipped":["Justin Jefferson","Josh Jacobs","Jonathan Taylor","Ashton Jeanty","Rhamondre Stevenson","Luther Burden III"],"holds":["D'Andre Swift","Tetairoa McMillan","Jonathan Taylor","Christian Watson"],"playoff_value":41.5},{"manager":"Johnny Marcks","trades":3,"net":77.5,"grade":"A","record":"3-9","standing":12,"in_field":false,"eliminated":true,"games_left":2,"spent":["Justin Jefferson","Colston Loveland","Ladd McConkey"],"flipped":[],"holds":["Kyren Williams","Mike Evans","Denzel Boston","Travis Kelce"],"playoff_value":0.0},{"manager":"Derek Booker","trades":3,"net":-35.0,"grade":"C","record":"10-2","standing":1,"in_field":true,"eliminated":false,"games_left":2,"spent":["Adonai Mitchell","Antonio Williams","Jayden Daniels","Travis Kelce","Chris Olave"],"flipped":[],"holds":["Saquon Barkley","Ladd McConkey","Emeka Egbuka","Garrett Wilson"],"playoff_value":5.1},{"manager":"Angelo Hernandez","trades":2,"net":-1.5,"grade":"B-","record":"5-7","standing":9,"in_field":false,"eliminated":false,"games_left":2,"spent":["DeMario Douglas","Christian Watson"],"flipped":[],"holds":["Woody Marks","Adonai Mitchell","Rhamondre Stevenson","Luther Burden III","Ashton Jeanty"],"playoff_value":0.0},{"manager":"Tyler Scarlett","trades":1,"net":47.3,"grade":"A-","record":"7-5","standing":3,"in_field":true,"eliminated":false,"games_left":2,"spent":["Ashton Jeanty","Malik Nabers"],"flipped":[],"holds":["Christian McCaffrey"],"playoff_value":31.8},{"manager":"Kyle Torpey","trades":1,"net":18.8,"grade":"B+","record":"6-6","standing":8,"in_field":true,"eliminated":false,"games_left":2,"spent":["Garrett Wilson","Emeka Egbuka"],"flipped":[],"holds":["Chris Olave"],"playoff_value":15.1},{"manager":"Alex Topham","trades":0,"net":0.0,"grade":"","record":"4-8","standing":10,"in_field":false,"eliminated":false,"games_left":2,"spent":[],"flipped":[],"holds":[],"playoff_value":0.0},{"manager":"Andrew Campbell","trades":0,"net":0.0,"grade":"","record":"6-6","standing":7,"in_field":true,"eliminated":false,"games_left":2,"spent":[],"flipped":[],"holds":[],"playoff_value":0.0},{"manager":"Dustin Gamble","trades":0,"net":0.0,"grade":"","record":"6-6","standing":6,"in_field":true,"eliminated":false,"games_left":2,"spent":[],"flipped":[],"holds":[],"playoff_value":0.0},{"manager":"Pj Lannon","trades":0,"net":0.0,"grade":"","record":"7-5","standing":5,"in_field":true,"eliminated":false,"games_left":2,"spent":[],"flipped":[],"holds":[],"playoff_value":0.0}],"trades":[{"week":7,"sides":[{"manager":"Jarett Coy","net":100.6,"grade":"A","received":[{"player":"D'Andre Swift"},{"player":"Tetairoa McMillan"}]},{"manager":"Dakota Bender","net":-100.6,"grade":"D","received":[{"player":"Jonathan Taylor"}]}]},{"week":3,"sides":[{"manager":"Johnny Marcks","net":84.9,"grade":"A","received":[{"player":"Kyren Williams"},{"player":"Mike Evans"}]},{"manager":"Jarett Coy","net":-84.9,"grade":"D","received":[{"player":"Justin Jefferson"}]}]},{"week":10,"sides":[{"manager":"Dakota Bender","net":70.8,"grade":"A","received":[{"player":"Jonah Coleman"},{"player":"Ollie Gordon II"}]},{"manager":"Corey Ploss","net":-70.8,"grade":"D","received":[{"player":"Jonathan Taylor"},{"player":"Seth McGowan"}]}]},{"week":6,"sides":[{"manager":"Corey Ploss","net":62.3,"grade":"A","received":[{"player":"Josh Jacobs"},{"player":"Ollie Gordon II"},{"player":"Trevor Lawrence"}]},{"manager":"Jarett Coy","net":-62.3,"grade":"D","received":[{"player":"Rhamondre Stevenson"}]}]},{"week":6,"sides":[{"manager":"Tyler Scarlett","net":47.3,"grade":"A-","received":[{"player":"Christian McCaffrey"}]},{"manager":"Corey Ploss","net":-47.3,"grade":"C","received":[{"player":"Malik Nabers"},{"player":"Ashton Jeanty"}]}]},{"week":5,"sides":[{"manager":"Dakota Bender","net":31.4,"grade":"A-","received":[{"player":"Colston Loveland"}]},{"manager":"Johnny Marcks","net":-31.4,"grade":"C+","received":[{"player":"Denzel Boston"}]}]},{"week":11,"sides":[{"manager":"Johnny Marcks","net":24.0,"grade":"B+","received":[{"player":"Travis Kelce"}]},{"manager":"Derek Booker","net":-24.0,"grade":"C+","received":[{"player":"Ladd McConkey"}]}]},{"week":10,"sides":[{"manager":"Corey Ploss","net":22.1,"grade":"B+","received":[{"player":"George Pickens"},{"player":"Corey Kiner"}]},{"manager":"Dakota Bender","net":-22.1,"grade":"C+","received":[{"player":"Rashee Rice"}]}]},{"week":12,"sides":[{"manager":"Corey Ploss","net":21.5,"grade":"B+","received":[{"player":"Jonah Coleman"}]},{"manager":"Dakota Bender","net":-21.5,"grade":"C+","received":[{"player":"Emmett Johnson"},{"player":"Tee Higgins"}]}]},{"week":13,"sides":[{"manager":"Kyle Torpey","net":18.8,"grade":"B+","received":[{"player":"Chris Olave"}]},{"manager":"Derek Booker","net":-18.8,"grade":"C+","received":[{"player":"Emeka Egbuka"},{"player":"Garrett Wilson"}]}]},{"week":5,"sides":[{"manager":"Dakota Bender","net":18.1,"grade":"B+","received":[{"player":"D'Andre Swift"},{"player":"Justin Jefferson"},{"player":"Jadarian Price"}]},{"manager":"Jarett Coy","net":-18.1,"grade":"C+","received":[{"player":"Josh Jacobs"},{"player":"Luther Burden III"},{"player":"Jonathan Taylor"}]}]},{"week":10,"sides":[{"manager":"Derek Booker","net":7.8,"grade":"B","received":[{"player":"Saquon Barkley"}]},{"manager":"Dakota Bender","net":-7.8,"grade":"B-","received":[{"player":"Jayden Daniels"},{"player":"Antonio Williams"},{"player":"Adonai Mitchell"}]}]},{"week":12,"sides":[{"manager":"Corey Ploss","net":5.8,"grade":"B","received":[{"player":"Emmett Johnson"}]},{"manager":"Jarett Coy","net":-5.8,"grade":"B-","received":[{"player":"Ashton Jeanty"},{"player":"Jonathan Taylor"}]}]},{"week":13,"sides":[{"manager":"Dakota Bender","net":5.7,"grade":"B","received":[{"player":"DJ Moore"}]},{"manager":"Corey Ploss","net":-5.7,"grade":"B-","received":[{"player":"Rashee Rice"}]}]},{"week":13,"sides":[{"manager":"Jarett Coy","net":2.3,"grade":"B","received":[{"player":"Christian Watson"}]},{"manager":"Angelo Hernandez","net":-2.3,"grade":"B-","received":[{"player":"Rhamondre Stevenson"},{"player":"Luther Burden III"},{"player":"Ashton Jeanty"}]}]},{"week":10,"sides":[{"manager":"Angelo Hernandez","net":0.8,"grade":"B","received":[{"player":"Woody Marks"},{"player":"Adonai Mitchell"}]},{"manager":"Dakota Bender","net":-0.8,"grade":"B-","received":[{"player":"DeMario Douglas"}]}]}]};
   /* TRADE_DATA_END */
 
   if (TRADES) {
@@ -1788,6 +1812,57 @@
         tsgn(S.one_and_done.total_net) + " points.");
     }
     document.getElementById("trade-supers").innerHTML = cards.join("");
+
+    document.getElementById("trades-method-mgr").innerHTML =
+      "What each manager spent, what they flipped along the way, and what they " +
+      "are left holding. <strong>Playoff value</strong> counts only the weeks " +
+      "that decide anything &mdash; weeks " + M.playoff_weeks.join(", ") +
+      " &mdash; and only for players they still start. A manager who is out of " +
+      "the race scores zero there no matter how well they traded.";
+
+    document.getElementById("trade-mcards").innerHTML = TRADES.manager_cards.map(function (c) {
+      var seed = "#" + c.standing + " \u00b7 " + c.record + " \u00b7 " +
+                 (c.in_field ? "in the field" : "out of it");
+      var flow = "";
+      if (c.trades) {
+        flow = "<b>Spent</b> " + esc(c.spent.join(", ") || "nothing");
+        if (c.flipped.length) flow += " \u00b7 <b>flipped</b> " + esc(c.flipped.join(", "));
+        flow += " \u00b7 <b>holds</b> " + esc(c.holds.join(", ") || "none of it");
+      } else {
+        flow = "Never made a trade all season.";
+      }
+      var po, left = c.games_left + (c.games_left === 1 ? " game" : " games") + " left";
+      if (c.eliminated) {
+        po = '<span class="neg">Mathematically eliminated</span> at ' + c.record +
+             (c.trades ? '. All that trading, and none of it matters now.' : '.');
+      } else if (!c.in_field) {
+        po = 'Outside the eight at ' + c.record + ' with ' + left + ', still alive' +
+             (c.trades ? '. Whatever these trades were worth, they have to pay off now.'
+                       : ', and stood pat while the deadline passed.');
+      } else if (!c.trades) {
+        po = 'Made the field without a single trade \u2014 nothing gained, nothing given away.';
+      } else if (c.playoff_value >= 30) {
+        po = 'The players they still start project <span class="pos">' +
+             tsgn(c.playoff_value) + '</span> over replacement across the playoff weeks' +
+             (c.playoff_value >= 60 ? '. Nobody is better set up for January.'
+                                    : '. A real edge when it counts.');
+      } else if (c.playoff_value > 5) {
+        po = 'Their pickups project just <span class="pos">' + tsgn(c.playoff_value) +
+             '</span> across the playoff weeks.';
+      } else {
+        po = 'In the field, but these trades add <span class="neg">almost nothing</span> ' +
+             'to the playoff weeks.';
+      }
+      return '<div class="mcard' + (c.in_field ? "" : " out") + '">' +
+        '<div class="mcard-head"><span class="mcard-name">' + esc(c.manager) +
+        ' <span class="mcard-seed">' + seed + '</span></span>' +
+        '<span class="mcard-net">' + (c.trades
+            ? '<span class="' + (c.net > 0 ? "pos" : (c.net < 0 ? "neg" : "")) + '">' +
+              tsgn(c.net) + '</span> <span class="' + gcls(c.grade) + '">' + esc(c.grade) + '</span>'
+            : '<span class="mcard-seed">no trades</span>') + '</span></div>' +
+        '<div class="mcard-flow">' + flow + '</div>' +
+        '<div class="mcard-po">' + po + '</div></div>';
+    }).join("");
 
     document.getElementById("trades-method-all").innerHTML =
       "Each trade lists what every side received and how many points that side " +

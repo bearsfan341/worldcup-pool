@@ -230,6 +230,13 @@ def main():
                 if starting_now and not holder_in_field:
                     proj_rest = sum(pp.get(str(w), 0) or 0 for w in horizon_reg)
                     proj_vor = proj_rest - bp * len(horizon_reg)
+                # The playoff slice on its own, so a card can say whether a
+                # trade actually helps in the weeks that decide anything. It is
+                # zero unless this manager still holds him, still starts him,
+                # and is in the playoff field at all.
+                proj_vor_post = (
+                    sum(pp.get(str(w), 0) or 0 for w in horizon_post) - bp * len(horizon_post)
+                    if (still_here and starting_now and team_id in field) else 0.0)
 
                 received.append({
                     "pid": pid, "player": name, "pos": pos,
@@ -240,6 +247,7 @@ def main():
                     "starter_vor": round(starter_vor, 1),
                     "proj_vor": round(proj_vor, 1),
                     "replacement_ppg": bp,
+                    "proj_vor_post": round(proj_vor_post, 1),
                     "still_rostered": bool(still_here),
                     "benched": bool(still_here and not starting_now),
                 })
@@ -383,6 +391,75 @@ def main():
             })
     chains.sort(key=lambda c: -abs(c["net"]))
 
+    # ---- per-manager summary -------------------------------------------- #
+    # The same chronological walk the chains use, but across everything one
+    # manager did, so a card can say what they spent and what they still hold.
+    standing_by = {s["manager"]: s for s in (season.get("standings") or [])}
+    games_left = max(0, reg_weeks - through)
+
+    def eliminated(st):
+        """True only when the maths actually rules a team out.
+
+        A team can still win every remaining game, and nobody can lose a win
+        already banked. So a team is out when enough rivals have already
+        banked more wins than this team could finish with.
+        """
+        if not st:
+            return False
+        ceiling = (st.get("wins") or 0) + games_left
+        ahead = sum(1 for o in (season.get("standings") or [])
+                    if o is not st and (o.get("wins") or 0) > ceiling)
+        return ahead >= playoff_teams
+
+    cards = []
+    for manager, entries in by_mgr.items():
+        seq = sorted(entries, key=lambda e: (e[1]["week"], e[1]["trade_id"]))
+        info, held, spent, flipped, playoff_value = {}, [], [], [], 0.0
+        for _, tr, s in seq:
+            for p in s["received"]:
+                info[p["pid"]] = p
+            for pid in s["given"]:
+                if pid in held:
+                    held.remove(pid)
+                    flipped.append(pid)
+                else:
+                    spent.append(pid)
+            for p in s["received"]:
+                if p["pid"] not in held:
+                    held.append(p["pid"])
+                playoff_value += p.get("proj_vor_post") or 0.0
+        st = standing_by.get(manager, {})
+        row = next((x for x in traders if x["manager"] == manager), None)
+        cards.append({
+            "manager": manager,
+            "trades": row["trades"] if row else 0,
+            "net": row["total_net"] if row else 0.0,
+            "grade": row["grade"] if row else "",
+            "record": f"{st.get('wins', 0)}-{st.get('losses', 0)}",
+            "standing": st.get("standing"),
+            "in_field": bool(st.get("standing") and int(st["standing"]) <= playoff_teams),
+            "eliminated": eliminated(st),
+            "games_left": games_left,
+            "spent": [player_name(pid)[0] for pid in spent],
+            "flipped": [info[pid]["player"] for pid in flipped if pid in info],
+            "holds": [info[pid]["player"] for pid in held if pid in info],
+            "playoff_value": round(playoff_value, 1),
+        })
+    # Standing pat is a choice, so it gets a card too.
+    for manager in sorted({s["manager"] for s in (season.get("standings") or [])
+                           if s.get("manager")} - set(by_mgr)):
+        st = standing_by.get(manager, {})
+        cards.append({
+            "manager": manager, "trades": 0, "net": 0.0, "grade": "",
+            "record": f"{st.get('wins', 0)}-{st.get('losses', 0)}",
+            "standing": st.get("standing"),
+            "in_field": bool(st.get("standing") and int(st["standing"]) <= playoff_teams),
+            "eliminated": eliminated(st),
+            "games_left": games_left,
+            "spent": [], "flipped": [], "holds": [], "playoff_value": 0.0,
+        })
+    cards.sort(key=lambda c: (-c["trades"], -c["net"]))
+
     # ---- superlatives ---------------------------------------------------- #
     # Every two-team trade is zero sum here, so the best deal anyone made and
     # the worst deal anyone made are necessarily the same transaction seen
@@ -450,6 +527,7 @@ def main():
         "traders": traders,
         "chains": chains,
         "superlatives": superlatives,
+        "manager_cards": cards,
     }
     path = os.path.join(DATA, "trade_analysis.json")
     json.dump(out, open(path, "w"), indent=1)
